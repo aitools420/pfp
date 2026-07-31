@@ -130,7 +130,8 @@
     .grp__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
     .grp__label{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
     .grp__val{font-size:13px;font-weight:500;color:var(--ink)}
-    .panel.is-idle .grp:not(.grp--always){opacity:.4;pointer-events:none}
+    .panel.is-idle .grp:not(.grp--always) .row{opacity:.45;pointer-events:none}
+    .panel.is-idle .grp:not(.grp--always) .grp__val{color:var(--ink-3)}
 
     .row{display:flex;align-items:center;gap:9px}
     input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:3px;border-radius:2px;
@@ -222,7 +223,7 @@
 
 <main class="shell">
   <section class="stage">
-    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add your profile image">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button">
       <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10"/>
@@ -683,6 +684,14 @@ grip.addEventListener('keydown', e => {
   else if (e.key === 'End') { e.preventDefault(); setSplit(100); }
 });
 
+/* Real disabled state, not just a dimmed look: assistive tech and keyboard users
+   should not land on controls that cannot do anything yet. */
+function setControlsEnabled(on) {
+  document.querySelectorAll('.grp:not(.grp--always) input, .grp:not(.grp--always) button')
+    .forEach(el => { el.disabled = !on; });
+}
+setControlsEnabled(false);
+
 // File handling
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
@@ -737,6 +746,7 @@ function loadImage(file) {
       compare.classList.remove('hidden');
       compare.classList.add('has-image');
       panel.classList.remove('is-idle');
+      setControlsEnabled(true);
       downloadBtn.disabled = false;
       resetBtn.classList.remove('hidden');
       stageHint.innerHTML = 'Drag the picture to reposition &middot; scroll to zoom &middot; drag the <b>handle</b> across to compare with the original';
@@ -963,6 +973,7 @@ resetBtn.addEventListener('click', () => {
   compare.classList.add('hidden');
   compare.classList.remove('has-image', 'comparing');
   panel.classList.add('is-idle');
+  setControlsEnabled(false);
   downloadBtn.disabled = true;
   resetBtn.classList.add('hidden');
   outInfo.textContent = '1024 × 1024 PNG';
