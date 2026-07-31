@@ -2,351 +2,326 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>ULTIMATE COMMUNITY PFP RING GENERATOR | WICK.PICS</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PFP Ring Generator | WICK.PICS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Free PFP ring generator — add a Green Wick, Tang Gang, PulseChain, HEX, fire, ice, gold or camo ring to your profile pic. 1024x1024 PNG. Runs 100% in your browser, nothing is uploaded.">
-  <meta name="theme-color" content="#1a1c24">
+  <meta name="theme-color" content="#14161c">
   <link rel="canonical" href="https://pfp.wick.pics/">
   <meta property="og:title" content="Ultimate Community PFP Ring Generator">
   <meta property="og:description" content="Add a community ring to your profile pic — 8 styles, 3 shapes, 1024x1024 PNG. Free, no upload, runs in your browser.">
   <meta property="og:url" content="https://pfp.wick.pics/">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://pfp.wick.pics/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ultimate Community PFP Ring Generator">
   <meta name="twitter:description" content="Add a community ring to your profile pic — 8 styles, 3 shapes, 1024x1024 PNG. Free, no upload, runs in your browser.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bungee+Shade&display=swap" rel="stylesheet">
+  <meta name="twitter:image" content="https://pfp.wick.pics/og.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-var.woff2" crossorigin>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #1a1c24;
-      color: #fff;
-      font-family: 'Inter', system-ui, sans-serif;
-      min-height: 100vh;
-    }
-    a.back {
-      display: inline-block;
-      color: #888;
-      text-decoration: none;
-      font-size: 0.85rem;
-      padding: 20px 24px;
-      transition: color 0.2s;
-    }
-    a.back:hover { color: #0f0; }
+    /* Self-hosted: no third-party font CDN, no render-blocking cross-origin request. */
+    @font-face{font-family:'Space Grotesk';src:url(/fonts/space-grotesk-var.woff2) format('woff2');
+      font-weight:300 700;font-style:normal;font-display:swap}
+    @font-face{font-family:'Bungee Shade';src:url(/fonts/bungee-shade-400.woff2) format('woff2');
+      font-weight:400;font-style:normal;font-display:swap}
 
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 0 20px 60px;
+    :root{
+      --bg:#14161c; --panel:#1a1c24; --raised:#23262f;
+      --ink:#F2F4F6; --ink-2:#B6BDC7; --ink-3:#949CA8;
+      --green:#00ff00;        /* the signature — display and fills only */
+      --green-ink:#3DDC5C;    /* the same idea, calmed for text and hovers */
+      --danger:#FF7A7A;
+      --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+      --ease:cubic-bezier(.2,.7,.2,1);
+      --topbar:52px;
+      --panelw:326px;
     }
-    h1 {
-      font-family: 'Bungee Shade', cursive;
-      font-size: clamp(1.4rem, 5vw, 2rem);
-      color: #0f0;
-      text-align: center;
-      margin-bottom: 8px;
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:var(--bg);color:var(--ink);
+      font:400 15px/1.5 'Space Grotesk',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      -webkit-font-smoothing:antialiased;overflow:hidden;
     }
-    .subtitle {
-      text-align: center;
-      color: #666;
-      font-size: 0.85rem;
-      margin-bottom: 32px;
-    }
+    button{font:inherit}
+    :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-    /* Drop zone */
-    .dropzone {
-      border: 2px dashed rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 48px 24px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: rgba(255,255,255,0.02);
+    /* ---------- top bar : one slim line, never a hero on top of a tool ---------- */
+    .topbar{
+      height:var(--topbar);display:flex;align-items:center;gap:14px;
+      padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel);
     }
-    .dropzone:hover, .dropzone.active, .dropzone:focus-visible {
-      border-color: rgba(0,255,0,0.4);
-      background: rgba(0,255,0,0.03);
-      outline: none;
-    }
-    .dropzone-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.5; }
-    .dropzone-text { color: #888; font-size: 0.85rem; }
-    .dropzone-hint { color: #555; font-size: 0.75rem; margin-top: 6px; }
-    .dropzone-error { color: #f66; font-size: 0.78rem; margin-top: 10px; display: none; }
-    .dropzone-error.show { display: block; }
+    .wordmark{font-family:'Bungee Shade','Space Grotesk',sans-serif;font-size:25px;line-height:1;
+      color:var(--green);text-decoration:none;letter-spacing:1px;white-space:nowrap;
+      padding-top:2px}   /* below ~24px the shade layer turns this face to mud */
+    .topbar__sub{font-size:12px;color:var(--ink-3);white-space:nowrap}
+    .privacy{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;
+      color:var(--green-ink);border:1px solid rgba(61,220,92,.35);border-radius:999px;padding:3px 10px;
+      white-space:nowrap}
+    .topbar__spacer{margin-left:auto}
+    .topbar a.link{font-size:12px;color:var(--ink-2);text-decoration:none;white-space:nowrap;
+      padding:5px 9px;border-radius:7px;border:1px solid var(--line)}
+    .topbar a.link--buy{color:#04120a;background:var(--green);border-color:var(--green);font-weight:700}
 
-    /* Preview */
-    .preview-area {
-      display: none;
-      text-align: center;
-      margin-top: 24px;
-    }
-    .preview-area.show { display: block; }
-    .canvas-wrap {
-      display: inline-block;
-      max-width: 100%;
-      box-shadow: 0 0 40px rgba(0,255,0,0.15), 0 0 80px rgba(0,255,0,0.05);
-    }
-    canvas { display: block; cursor: grab; max-width: 100%; height: auto; touch-action: none; }
-    canvas.dragging { cursor: grabbing; }
+    /* ---------- shell ---------- */
+    .shell{display:grid;grid-template-columns:minmax(0,1fr) var(--panelw);
+      height:calc(100dvh - var(--topbar));height:calc(100vh - var(--topbar))}
+    @supports (height:100dvh){.shell{height:calc(100dvh - var(--topbar))}}
 
-    /* Shape toggle */
-    .shape-toggle {
-      display: flex;
-      gap: 6px;
+    /* ---------- stage : the work surface owns the viewport ---------- */
+    .stage{position:relative;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:14px;padding:22px;min-width:0;min-height:0;
+      background:
+        radial-gradient(120% 90% at 50% 0%,rgba(0,255,0,.045),transparent 60%),
+        var(--bg);
     }
-    .shape-btn {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: transparent;
-      color: #888;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .shape-btn:hover { border-color: rgba(255,255,255,0.25); color: #ccc; }
-    .shape-btn.active { border-color: #0f0; color: #0f0; background: rgba(0,255,0,0.08); }
+    .stage__hint{font-size:12px;color:var(--ink-3);text-align:center;min-height:18px}
+    .stage__hint b{color:var(--ink-2);font-weight:500}
 
-    /* Controls */
-    .controls {
-      display: none;
-      margin-top: 24px;
-      padding: 20px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-    }
-    .controls.show { display: block; }
-    .control-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .control-row:last-child { margin-bottom: 0; }
-    .control-label { color: #999; font-size: 0.8rem; }
-    .control-label span { color: #ccc; font-weight: 600; }
-    .zoom-preset-btn {
-      padding: 3px 8px;
-      border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: transparent;
-      color: #aaa;
-      font-size: 0.7rem;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      white-space: nowrap;
-    }
-    .zoom-preset-btn:hover { border-color: #0f0; color: #0f0; }
+    /* dropzone */
+    .dropzone{
+      width:min(74vh,520px);aspect-ratio:1;max-width:100%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+      border:2px dashed var(--line-2);border-radius:20px;background:rgba(255,255,255,.02);
+      cursor:pointer;text-align:center;padding:24px;
+      transition:border-color .18s var(--ease),background .18s var(--ease)}
+    .dropzone.active,.dropzone:focus-visible{border-color:var(--green);background:rgba(0,255,0,.05);outline:none}
+    .dropzone svg{color:var(--ink-3)}
+    .dropzone.active svg{color:var(--green)}
+    .dropzone-text{color:var(--ink-2);font-size:15px;font-weight:500}
+    .dropzone-hint{color:var(--ink-3);font-size:12.5px}
+    .dropzone-error{color:var(--danger);font-size:13px;display:none;max-width:34ch}
+    .dropzone-error.show{display:block}
+    .hidden{display:none!important}
 
-    input[type="range"] {
-      -webkit-appearance: none;
-      width: 180px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255,255,255,0.1);
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      background: #0f0;
-      cursor: pointer;
-    }
+    /* ---------- compare : the Squoosh move, adapted ---------- */
+    .compare{position:relative;width:min(74vh,520px);max-width:100%;aspect-ratio:1;
+      touch-action:none;user-select:none;-webkit-user-select:none}
+    .compare canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #origCanvas{z-index:1}
+    #canvas{z-index:2;cursor:grab;clip-path:inset(0 0 0 var(--split,0%))}
+    #canvas.dragging{cursor:grabbing}
+    .divider{position:absolute;top:0;bottom:0;left:var(--split,0%);width:2px;
+      background:rgba(255,255,255,.85);z-index:3;pointer-events:none;
+      box-shadow:0 0 0 1px rgba(0,0,0,.45);opacity:0;transition:opacity .2s var(--ease)}
+    .compare.has-image .divider{opacity:1}
+    .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+      background:rgba(10,12,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+      display:grid;place-items:center;color:#fff;cursor:ew-resize;pointer-events:auto;
+      touch-action:none;padding:0}
+    .grip:active{cursor:grabbing}
+    .cmp-tag{position:absolute;top:10px;z-index:3;font-size:10.5px;font-weight:500;letter-spacing:.12em;
+      text-transform:uppercase;color:#fff;background:rgba(10,12,16,.6);padding:3px 8px;border-radius:5px;
+      -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s var(--ease)}
+    .cmp-tag--l{left:10px}
+    .cmp-tag--r{right:10px}
+    .compare.comparing .cmp-tag{opacity:1}
 
-    /* Style picker */
-    .style-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .style-pill {
-      width: 28px; height: 28px;
-      padding: 0;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .style-pill:hover { transform: scale(1.15); }
-    .style-pill.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.3); }
-    .style-pill:focus-visible, .shape-btn:focus-visible, .btn:focus-visible, .zoom-preset-btn:focus-visible {
-      outline: 2px solid #0f0;
-      outline-offset: 2px;
+    /* ---------- panel : controls docked, always visible ---------- */
+    .panel{display:flex;flex-direction:column;min-height:0;
+      background:var(--panel);border-left:1px solid var(--line)}
+    .panel__scroll{flex:1;overflow-y:auto;padding:18px 18px 8px}
+    .panel__foot{padding:14px 18px 18px;border-top:1px solid var(--line);background:var(--panel)}
+    .grp{margin-bottom:20px}
+    .grp__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .grp__label{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+    .grp__val{font-size:13px;font-weight:500;color:var(--ink)}
+    .panel.is-idle .grp:not(.grp--always){opacity:.4;pointer-events:none}
+
+    .row{display:flex;align-items:center;gap:9px}
+    input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:3px;border-radius:2px;
+      background:var(--line-2);outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+      background:var(--green);cursor:pointer;border:none}
+    input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--green);
+      cursor:pointer;border:none}
+    .mini{padding:4px 9px;border-radius:6px;border:1px solid var(--line-2);background:transparent;
+      color:var(--ink-2);font-size:11.5px;cursor:pointer;white-space:nowrap;
+      transition:border-color .15s var(--ease),color .15s var(--ease)}
+
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .seg button{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;
+      border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--ink-3);
+      font-size:12px;cursor:pointer;transition:all .15s var(--ease)}
+    .seg button.active{border-color:var(--green);color:var(--green);background:rgba(0,255,0,.08)}
+
+    .pills{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+    .pill{aspect-ratio:1;width:100%;padding:0;border-radius:50%;border:2px solid transparent;
+      cursor:pointer;transition:transform .15s var(--ease),border-color .15s var(--ease)}
+    .pill.active{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+
+    .out{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px;
+      font-size:12px;color:var(--ink-3)}
+    .out b{color:var(--ink-2);font-weight:500;font-variant-numeric:tabular-nums}
+    .btn{width:100%;padding:13px 18px;border:none;border-radius:10px;font-weight:700;font-size:14.5px;
+      cursor:pointer;transition:background .18s var(--ease),transform .18s var(--ease)}
+    .btn--primary{background:var(--green);color:#04120a}
+    .btn--primary:disabled{background:var(--raised);color:var(--ink-3);cursor:not-allowed}
+    .btn--ghost{width:100%;margin-top:8px;padding:9px;background:transparent;color:var(--ink-2);
+      border:1px solid var(--line-2);border-radius:9px;font-size:12.5px;cursor:pointer}
+    .foot-note{margin:11px 0 0;font-size:11px;line-height:1.45;color:var(--ink-3);text-align:center}
+    .foot-note a{color:var(--green-ink)}
+
+    @media (hover:hover) and (pointer:fine){
+      .dropzone:hover{border-color:var(--green);background:rgba(0,255,0,.04)}
+      .dropzone:hover svg{color:var(--green)}
+      .topbar a.link:hover{border-color:var(--line-2);color:var(--ink)}
+      .topbar a.link--buy:hover{background:#5bff5b}
+      .mini:hover{border-color:var(--green);color:var(--green-ink)}
+      .seg button:hover:not(.active){border-color:var(--line-2);color:var(--ink-2)}
+      .pill:hover{transform:scale(1.12)}
+      .btn--primary:hover:not(:disabled){background:#5bff5b}
+      .btn--ghost:hover{border-color:var(--line-2);color:var(--ink)}
+      .grip:hover{border-color:var(--green)}
     }
 
-    /* Buttons */
-    .actions {
-      display: none;
-      margin-top: 20px;
-      gap: 12px;
-      justify-content: center;
+    /* ---------- phone : stage on top, controls below, both reachable ---------- */
+    @media (max-width:860px){
+      :root{--topbar:auto}
+      body{overflow:auto}
+      .topbar{height:auto;flex-wrap:wrap;gap:8px 12px;padding:9px 14px}
+      .topbar__spacer{margin-left:auto}
+      .shell{display:block;height:auto}
+      .stage{padding:16px 14px 10px;gap:11px}
+      .dropzone,.compare{width:min(78vw,420px)}
+      .panel{border-left:0;border-top:1px solid var(--line)}
+      /* The action bar sticks so Download is always in reach — which means the
+         controls above it need room to clear it, or the last slider sits under it. */
+      .panel__scroll{overflow:visible;padding:16px 14px 190px}
+      .panel__foot{position:sticky;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+        box-shadow:0 -14px 22px -12px rgba(0,0,0,.85)}
+      .pills{grid-template-columns:repeat(8,1fr)}
     }
-    .actions.show { display: flex; }
-    .btn {
-      padding: 12px 28px;
-      border: none;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-primary {
-      background: #0f0;
-      color: #000;
-    }
-    .btn-primary:hover { background: #3f3; transform: translateY(-1px); }
-    .btn-secondary {
-      background: rgba(255,255,255,0.06);
-      color: #ccc;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+    @media (max-width:380px){ .pills{grid-template-columns:repeat(4,1fr)} }
 
-    /* Troll Box pointer — community ideas moved to crypto.wick.pics/troll 2026-05-18 */
-    .troll-pointer {
-      margin-top: 40px;
-      padding: 18px 22px;
-      background: linear-gradient(180deg, rgba(60,40,18,0.5) 0%, rgba(30,20,10,0.4) 100%);
-      border: 1px solid rgba(201,168,107,0.25);
-      border-radius: 10px;
-      text-align: center;
-      color: #c9a86b;
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
     }
-    .troll-pointer h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 4px;
-      color: #c9a86b;
-    }
-    .troll-pointer p { font-size: 0.78rem; color: #8a7a55; margin-bottom: 10px; }
-    .troll-pointer a {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 6px;
-      background: rgba(107,74,31,0.4);
-      border: 1px solid rgba(201,168,107,0.4);
-      color: #d4cfb6;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-    .troll-pointer a:hover { background: rgba(107,74,31,0.6); }
   </style>
 </head>
 <body>
-  <div style="width:100%;padding:6px 12px;background:linear-gradient(90deg,#0d9488,#065f46);font-family:sans-serif;box-sizing:border-box;">
-    <div style="max-width:720px;margin:0 auto;">
-      <div style="text-align:center;margin-bottom:4px;">
-        <a href="https://crypto.wick.pics" style="font-size:13px;font-weight:500;letter-spacing:0.3px;color:#d1fae5;text-decoration:none;"><span style="opacity:0.75">Powered by</span> <b>Green Wick</b> <span style="opacity:0.75">Cryptocurrency</span></a>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
-        <a href="https://wick.pics" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,0.12);color:#d1fae5;text-decoration:none;">&larr; Back to WICK Agent Hub</a>
-        <a href="https://swap.wick.pics" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,0.18);color:#ecfdf5;text-decoration:none;">Buy $WICK &rarr;</a>
-      </div>
-    </div>
-  </div>
 
-  <div class="container" style="margin-top:24px;">
-    <h1>ULTIMATE COMMUNITY PFP RING GENERATOR</h1>
-    <p class="subtitle">8 community rings &middot; 3 shapes &middot; runs 100% in your browser &mdash; your image never leaves your device</p>
+<header class="topbar">
+  <a class="wordmark" href="/" aria-label="WICK PFP ring generator — home">PFP</a>
+  <span class="topbar__sub">Community ring generator</span>
+  <span class="privacy">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    Never uploaded
+  </span>
+  <span class="topbar__spacer"></span>
+  <a class="link" href="https://wick.pics">Agent Hub</a>
+  <a class="link link--buy" href="https://swap.wick.pics" target="_blank" rel="noopener">Buy $WICK</a>
+</header>
 
-    <!-- Drop Zone -->
-    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload your profile image">
-      <div class="dropzone-icon">&#x1F5BC;</div>
-      <p class="dropzone-text">Drop your image here, click to browse, or paste (Ctrl+V)</p>
-      <p class="dropzone-hint">PNG, JPG, WebP &mdash; outputs 1024x1024</p>
+<main class="shell">
+  <section class="stage">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add your profile image">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10"/>
+        <circle cx="9" cy="9" r="2"/><path d="m3 16 4-4 5 5"/><path d="M19 22v-6"/><path d="m16 19 3-3 3 3"/>
+      </svg>
+      <p class="dropzone-text">Drop an image, click to browse, or paste</p>
+      <p class="dropzone-hint">PNG, JPG or WebP &middot; exports 1024&times;1024</p>
       <p class="dropzone-error" id="dropzoneError"></p>
-      <input type="file" id="fileInput" accept="image/*" style="display:none">
+      <input type="file" id="fileInput" accept="image/*" class="hidden">
     </div>
 
-    <!-- Preview -->
-    <div class="preview-area" id="previewArea">
-      <div class="canvas-wrap">
-        <canvas id="canvas" width="400" height="400"></canvas>
-      </div>
-    </div>
-
-    <!-- Controls -->
-    <div class="controls" id="controls">
-      <div class="control-row">
-        <span class="control-label">Thickness <span id="thickVal">7.5%</span></span>
-        <input type="range" id="thickness" min="2" max="12" value="7.5" step="0.5">
-      </div>
-      <div class="control-row">
-        <span class="control-label">Rotate <span id="rotateVal">0&deg;</span></span>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input type="range" id="rotate" min="0" max="360" value="0" step="1" style="flex:1;">
-          <button class="zoom-preset-btn" id="rotateReset">Reset</button>
-        </div>
-      </div>
-      <div class="control-row">
-        <span class="control-label">Zoom <span id="zoomVal">100%</span></span>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input type="range" id="zoom" min="80" max="200" value="100" style="flex:1;">
-          <button class="zoom-preset-btn" id="zoomReset">Reset</button>
-          <button class="zoom-preset-btn" id="zoomMax">No Gaps</button>
-        </div>
-      </div>
-      <div class="control-row">
-        <span class="control-label">Shape</span>
-        <div class="shape-toggle" id="shapeToggle">
-          <button class="shape-btn active" data-shape="circle">
-            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            Circle
-          </button>
-          <button class="shape-btn" data-shape="hexagon">
-            <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="3.5,0.5 10.5,0.5 13.5,7 10.5,13.5 3.5,13.5 0.5,7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            Hexagon
-          </button>
-          <button class="shape-btn" data-shape="square">
-            <svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-            Square
-          </button>
-        </div>
-      </div>
-      <div class="control-row">
-        <span class="control-label">Community <span id="styleName">Green Wick</span></span>
-        <div class="style-pills" id="stylePills">
-          <button type="button" class="style-pill active" data-style="wick" style="background: conic-gradient(#0a5c1a, #10b840, #1a4d2e, #22c55e, #0a5c1a);" title="Green Wick" aria-label="Green Wick"></button>
-          <button type="button" class="style-pill" data-style="fire" style="background: conic-gradient(#f80, #f00, #ff0, #f80);" title="Fire" aria-label="Fire"></button>
-          <button type="button" class="style-pill" data-style="ice" style="background: conic-gradient(#0af, #08f, #0ff, #0af);" title="Ice" aria-label="Ice"></button>
-          <button type="button" class="style-pill" data-style="tang" style="background: conic-gradient(#FF6B00, #FF8C00, #FFA500, #FF4500, #FF6B00);" title="Tang Gang" aria-label="Tang Gang"></button>
-          <button type="button" class="style-pill" data-style="pulse" style="background: conic-gradient(#00A8FF, #0055FF, #5500FF, #9933FF, #00A8FF);" title="PulseChain" aria-label="PulseChain"></button>
-          <button type="button" class="style-pill" data-style="hex" style="background: conic-gradient(#FF00FF, #FF0033, #FF6600, #FFCC00, #FF00FF);" title="HEX" aria-label="HEX"></button>
-          <button type="button" class="style-pill" data-style="gold" style="background: conic-gradient(#fff5d0 0%, #ffe089 5%, #e8b234 12%, #b07710 20%, #6a4011 25%, #b07710 30%, #e8b234 38%, #ffe089 45%, #fff5d0 50%, #ffe089 55%, #e8b234 62%, #b07710 70%, #6a4011 75%, #b07710 80%, #e8b234 88%, #ffe089 95%, #fff5d0 100%);" title="Golden Crumpets" aria-label="Golden Crumpets"></button>
-          <button type="button" class="style-pill" data-style="warlord" style="background: radial-gradient(circle at 30% 25%, #2f3517 0 18%, transparent 22%), radial-gradient(circle at 70% 35%, #3e2a1d 0 14%, transparent 18%), radial-gradient(circle at 25% 70%, #1f2410 0 12%, transparent 16%), radial-gradient(circle at 75% 75%, #8b7a52 0 13%, transparent 17%), radial-gradient(circle at 50% 50%, #5b6a3a 0 10%, transparent 14%), #4b5320;" title="Warlord" aria-label="Warlord"></button>
-        </div>
+    <div class="compare hidden" id="compare">
+      <canvas id="origCanvas" width="400" height="400" aria-hidden="true"></canvas>
+      <canvas id="canvas" width="400" height="400" aria-label="Your profile picture with the ring applied"></canvas>
+      <span class="cmp-tag cmp-tag--l">Original</span>
+      <span class="cmp-tag cmp-tag--r">Ringed</span>
+      <div class="divider" id="divider">
+        <button class="grip" id="grip" aria-label="Drag to compare the original with the ringed version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Actions -->
-    <div class="actions" id="actions">
-      <button class="btn btn-secondary" id="resetBtn">Change Image</button>
-      <button class="btn btn-primary" id="downloadBtn">Download PFP</button>
+    <p class="stage__hint" id="stageHint">Nothing is uploaded &mdash; the image never leaves your device.</p>
+  </section>
+
+  <aside class="panel is-idle" id="panel" aria-label="Ring controls">
+    <div class="panel__scroll">
+      <div class="grp grp--always">
+        <div class="grp__head">
+          <span class="grp__label">Community</span>
+          <span class="grp__val" id="styleName">Green Wick</span>
+        </div>
+        <div class="pills" id="stylePills">
+          <button type="button" class="pill active" data-style="wick" style="background:conic-gradient(#0a5c1a,#10b840,#1a4d2e,#22c55e,#0a5c1a)" title="Green Wick" aria-label="Green Wick"></button>
+          <button type="button" class="pill" data-style="fire" style="background:conic-gradient(#f80,#f00,#ff0,#f80)" title="Fire" aria-label="Fire"></button>
+          <button type="button" class="pill" data-style="ice" style="background:conic-gradient(#0af,#08f,#0ff,#0af)" title="Ice" aria-label="Ice"></button>
+          <button type="button" class="pill" data-style="tang" style="background:conic-gradient(#FF6B00,#FF8C00,#FFA500,#FF4500,#FF6B00)" title="Tang Gang" aria-label="Tang Gang"></button>
+          <button type="button" class="pill" data-style="pulse" style="background:conic-gradient(#00A8FF,#0055FF,#5500FF,#9933FF,#00A8FF)" title="PulseChain" aria-label="PulseChain"></button>
+          <button type="button" class="pill" data-style="hex" style="background:conic-gradient(#FF00FF,#FF0033,#FF6600,#FFCC00,#FF00FF)" title="HEX" aria-label="HEX"></button>
+          <button type="button" class="pill" data-style="gold" style="background:conic-gradient(#fff5d0 0%,#ffe089 5%,#e8b234 12%,#b07710 20%,#6a4011 25%,#b07710 30%,#e8b234 38%,#ffe089 45%,#fff5d0 50%,#ffe089 55%,#e8b234 62%,#b07710 70%,#6a4011 75%,#b07710 80%,#e8b234 88%,#ffe089 95%,#fff5d0 100%)" title="Golden Crumpets" aria-label="Golden Crumpets"></button>
+          <button type="button" class="pill" data-style="warlord" style="background:radial-gradient(circle at 30% 25%,#2f3517 0 18%,transparent 22%),radial-gradient(circle at 70% 35%,#3e2a1d 0 14%,transparent 18%),radial-gradient(circle at 25% 70%,#1f2410 0 12%,transparent 16%),radial-gradient(circle at 75% 75%,#8b7a52 0 13%,transparent 17%),radial-gradient(circle at 50% 50%,#5b6a3a 0 10%,transparent 14%),#4b5320" title="Warlord" aria-label="Warlord"></button>
+        </div>
+      </div>
+
+      <div class="grp grp--always">
+        <div class="grp__head"><span class="grp__label">Shape</span></div>
+        <div class="seg" id="shapeToggle">
+          <button class="active" data-shape="circle">
+            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Circle</button>
+          <button data-shape="hexagon">
+            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><polygon points="3.5,0.5 10.5,0.5 13.5,7 10.5,13.5 3.5,13.5 0.5,7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Hex</button>
+          <button data-shape="square">
+            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Square</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp__head"><span class="grp__label">Ring thickness</span><span class="grp__val" id="thickVal">7.5%</span></div>
+        <div class="row"><input type="range" id="thickness" min="2" max="12" value="7.5" step="0.5" aria-label="Ring thickness"></div>
+      </div>
+
+      <div class="grp">
+        <div class="grp__head"><span class="grp__label">Rotate colours</span><span class="grp__val" id="rotateVal">0&deg;</span></div>
+        <div class="row">
+          <input type="range" id="rotate" min="0" max="360" value="0" step="1" aria-label="Rotate ring colours">
+          <button class="mini" id="rotateReset">Reset</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp__head"><span class="grp__label">Zoom</span><span class="grp__val" id="zoomVal">100%</span></div>
+        <div class="row">
+          <input type="range" id="zoom" min="80" max="200" value="100" aria-label="Zoom">
+          <button class="mini" id="zoomReset">Reset</button>
+          <button class="mini" id="zoomMax">No gaps</button>
+        </div>
+      </div>
     </div>
 
-  </div>
+    <div class="panel__foot">
+      <p class="out"><span>Output</span><b id="outInfo">1024 &times; 1024 PNG</b></p>
+      <button class="btn btn--primary" id="downloadBtn" disabled>Download PFP</button>
+      <button class="btn--ghost hidden" id="resetBtn">Change image</button>
+      <p class="foot-note">Free forever. Made by <a href="https://crypto.wick.pics">Green Wick</a>.</p>
+    </div>
+  </aside>
+</main>
 
 <script>
 const SIZE = 1024;        // output resolution
 const DISPLAY = 400;      // preview size
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
+const origCanvas = document.getElementById('origCanvas');
+const octx = origCanvas.getContext('2d');
 
 let sourceImg = null;
 let currentStyle = 'wick';
@@ -430,16 +405,55 @@ const STYLE_NAMES = {
   pulse: 'PulseChain', hex: 'HEX', gold: 'Golden Crumpets', warlord: 'Warlord',
 };
 
-function hexPath(ctx, cx, cy, r) {
-  ctx.beginPath();
+function hexPath(c, cx, cy, r) {
+  c.beginPath();
   for (let i = 0; i < 6; i++) {
     const angle = (Math.PI / 3) * i;
     const x = cx + r * Math.cos(angle);
     const y = cy + r * Math.sin(angle);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+    if (i === 0) c.moveTo(x, y);
+    else c.lineTo(x, y);
   }
-  ctx.closePath();
+  c.closePath();
+}
+
+/* Geometry shared by the ringed render and the original-side render, so the two
+   halves of the compare line up pixel for pixel. The image is fitted to the
+   INNER radius in both — the only difference is whether the ring is painted
+   over the outer annulus. Anything else and the split would visibly jump. */
+function imageBox(sz, innerR) {
+  const scale = zoomPct / 100;
+  const imgAspect = sourceImg.width / sourceImg.height;
+  const fitD = innerR * 2;
+  let drawW, drawH;
+  if (imgAspect > 1) { drawH = fitD * scale; drawW = drawH * imgAspect; }
+  else { drawW = fitD * scale; drawH = drawW / imgAspect; }
+  const k = sz / DISPLAY;
+  return { drawW, drawH, x: sz / 2 - drawW / 2 + panX * k, y: sz / 2 - drawH / 2 + panY * k };
+}
+
+function shapePath(c, sz, r, shape) {
+  const center = sz / 2;
+  const inset = center - r;
+  if (shape === 'hexagon') hexPath(c, center, center, r);
+  else if (shape === 'square') { c.beginPath(); c.roundRect(inset, inset, r * 2, r * 2, Math.max(0, sz * 0.06 - inset)); }
+  else { c.beginPath(); c.arc(center, center, r, 0, Math.PI * 2); }
+}
+
+/* The original half: same crop, same scale, no ring. */
+function renderOriginal(outputSize) {
+  if (!sourceImg) return;
+  const sz = outputSize || DISPLAY;
+  origCanvas.width = sz; origCanvas.height = sz;
+  octx.clearRect(0, 0, sz, sz);
+  const outerR = sz / 2;
+  const innerR = outerR - sz * (ringPct / 100);
+  octx.save();
+  shapePath(octx, sz, outerR, currentShape);
+  octx.clip();
+  const b = imageBox(sz, innerR);
+  octx.drawImage(sourceImg, b.x, b.y, b.drawW, b.drawH);
+  octx.restore();
 }
 
 function render(outputSize) {
@@ -455,27 +469,6 @@ function render(outputSize) {
   const outerR = sz / 2;
   const innerR = outerR - ringW;
   const sqRad = sz * 0.06; // corner radius for square shape
-
-  // Update preview shape clipping
-  if (!outputSize) {
-    const wrap = document.querySelector('.canvas-wrap');
-    if (shape === 'hexagon') {
-      wrap.style.borderRadius = '0';
-      wrap.style.clipPath = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
-      canvas.style.borderRadius = '0';
-      canvas.style.clipPath = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
-    } else if (shape === 'square') {
-      wrap.style.borderRadius = '6%';
-      wrap.style.clipPath = 'none';
-      canvas.style.borderRadius = '6%';
-      canvas.style.clipPath = 'none';
-    } else {
-      wrap.style.borderRadius = '50%';
-      wrap.style.clipPath = 'none';
-      canvas.style.borderRadius = '50%';
-      canvas.style.clipPath = 'none';
-    }
-  }
 
   // Draw gradient ring. First arg to createConicGradient is the start angle
   // in radians. Rotating it spins the color wheel WITHOUT touching the shape
@@ -623,27 +616,80 @@ function render(outputSize) {
   }
   ctx.clip();
 
-  // Draw image centered, cover-fit with zoom
-  const scale = zoomPct / 100;
-  const imgAspect = sourceImg.width / sourceImg.height;
-  const fitD = innerR * 2;
-  let drawW, drawH;
-  if (imgAspect > 1) {
-    drawH = fitD * scale;
-    drawW = drawH * imgAspect;
-  } else {
-    drawW = fitD * scale;
-    drawH = drawW / imgAspect;
-  }
-  const scaledPanX = panX * (sz / DISPLAY);
-  const scaledPanY = panY * (sz / DISPLAY);
-  ctx.drawImage(sourceImg, center - drawW/2 + scaledPanX, center - drawH/2 + scaledPanY, drawW, drawH);
+  const b = imageBox(sz, innerR);
+  ctx.drawImage(sourceImg, b.x, b.y, b.drawW, b.drawH);
   ctx.restore();
+
+  if (!outputSize) { renderOriginal(); scheduleSize(); }
 }
+
+/* ---------- live output readout (the Squoosh habit: always say what you'll get) ----------
+   Measures the REAL export path — render at 1024, toBlob, restore the preview — so the
+   number shown is the file you actually get, not an estimate. Debounced because a
+   1024x1024 PNG encode per slider tick would make the sliders stutter.
+   `measuring` breaks the render -> scheduleSize -> render recursion. */
+const outInfo = document.getElementById('outInfo');
+let sizeTimer = null, measuring = false;
+function scheduleSize() {
+  if (!sourceImg || !canvas.toBlob || measuring) return;
+  clearTimeout(sizeTimer);
+  sizeTimer = setTimeout(() => {
+    if (!sourceImg) return;
+    measuring = true;
+    render(SIZE);
+    canvas.toBlob(blob => {
+      if (blob) {
+        const kb = blob.size / 1024;
+        outInfo.textContent = '1024 × 1024 PNG · ' +
+          (kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.round(kb) + ' KB');
+      }
+      render(DISPLAY);
+      measuring = false;
+    }, 'image/png');
+  }, 280);
+}
+
+/* ---------- compare divider ---------- */
+const compare = document.getElementById('compare');
+const divider = document.getElementById('divider');
+const grip = document.getElementById('grip');
+let splitPct = 0;   // 0 = fully ringed (the product); drag right to reveal the original
+function setSplit(p) {
+  splitPct = Math.max(0, Math.min(100, p));
+  compare.style.setProperty('--split', splitPct + '%');
+  compare.classList.toggle('comparing', splitPct > 1);
+}
+function gripPointerMove(e) {
+  const r = compare.getBoundingClientRect();
+  if (!r.width) return;
+  setSplit(((e.clientX - r.left) / r.width) * 100);
+}
+grip.addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  grip.setPointerCapture(e.pointerId);
+  grip.addEventListener('pointermove', gripPointerMove);
+});
+grip.addEventListener('pointerup', e => {
+  grip.releasePointerCapture(e.pointerId);
+  grip.removeEventListener('pointermove', gripPointerMove);
+});
+grip.addEventListener('pointercancel', () => grip.removeEventListener('pointermove', gripPointerMove));
+// Keyboard: the divider is a real control, not a mouse-only affordance.
+grip.addEventListener('keydown', e => {
+  const step = e.shiftKey ? 10 : 4;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(splitPct - step); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(splitPct + step); }
+  else if (e.key === 'Home') { e.preventDefault(); setSplit(0); }
+  else if (e.key === 'End') { e.preventDefault(); setSplit(100); }
+});
 
 // File handling
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
+const panel = document.getElementById('panel');
+const downloadBtn = document.getElementById('downloadBtn');
+const resetBtn = document.getElementById('resetBtn');
+const stageHint = document.getElementById('stageHint');
 
 dropzone.addEventListener('click', () => fileInput.click());
 dropzone.addEventListener('keydown', e => {
@@ -684,12 +730,16 @@ function loadImage(file) {
       sourceImg = img;
       panX = 0; panY = 0;
       setZoom(100);
+      setSplit(0);
       document.getElementById('dropzoneError').classList.remove('show');
       render();
-      dropzone.style.display = 'none';
-      document.getElementById('previewArea').classList.add('show');
-      document.getElementById('controls').classList.add('show');
-      document.getElementById('actions').classList.add('show');
+      dropzone.classList.add('hidden');
+      compare.classList.remove('hidden');
+      compare.classList.add('has-image');
+      panel.classList.remove('is-idle');
+      downloadBtn.disabled = false;
+      resetBtn.classList.remove('hidden');
+      stageHint.innerHTML = 'Drag the picture to reposition &middot; scroll to zoom &middot; drag the <b>handle</b> across to compare with the original';
     };
     img.onerror = () => showError(isHeic
       ? "This browser can't open HEIC photos — in Photos use Share → Copy, then paste here, or convert to JPG first."
@@ -771,9 +821,9 @@ document.getElementById('zoomMax').addEventListener('click', () => {
 
 // Shape toggle
 document.getElementById('shapeToggle').addEventListener('click', e => {
-  const btn = e.target.closest('.shape-btn');
+  const btn = e.target.closest('button');
   if (!btn) return;
-  document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#shapeToggle button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   currentShape = btn.dataset.shape;
   render();
@@ -781,9 +831,9 @@ document.getElementById('shapeToggle').addEventListener('click', e => {
 
 // Style pills
 document.getElementById('stylePills').addEventListener('click', e => {
-  const pill = e.target.closest('.style-pill');
+  const pill = e.target.closest('.pill');
   if (!pill) return;
-  document.querySelectorAll('.style-pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
   pill.classList.add('active');
   currentStyle = pill.dataset.style;
   document.getElementById('styleName').textContent = STYLE_NAMES[currentStyle];
@@ -792,7 +842,7 @@ document.getElementById('stylePills').addEventListener('click', e => {
 
 // Sync the active pill with the boot-time currentStyle (deep link).
 (function syncInitialActivePill() {
-  document.querySelectorAll('.style-pill').forEach(p => {
+  document.querySelectorAll('.pill').forEach(p => {
     p.classList.toggle('active', p.dataset.style === currentStyle);
   });
   document.getElementById('styleName').textContent = STYLE_NAMES[currentStyle];
@@ -868,7 +918,8 @@ canvas.addEventListener('touchend', e => {
 //   iOS Safari ignores the <a download> attribute, so the old data-URL anchor did nothing there).
 // - Desktop: a real download via an object URL on an anchor that's actually in the DOM.
 // - Fallback: the original data-URL path if toBlob is unavailable.
-document.getElementById('downloadBtn').addEventListener('click', () => {
+// The compare divider is CSS-only, so it never affects what gets exported.
+downloadBtn.addEventListener('click', () => {
   if (!sourceImg) return;
   render(SIZE);
   const restore = () => render(DISPLAY); // restore preview
@@ -903,16 +954,21 @@ document.getElementById('downloadBtn').addEventListener('click', () => {
 });
 
 // Reset
-document.getElementById('resetBtn').addEventListener('click', () => {
+resetBtn.addEventListener('click', () => {
   sourceImg = null;
   panX = 0; panY = 0;
   fileInput.value = '';
   document.getElementById('dropzoneError').classList.remove('show');
-  dropzone.style.display = '';
-  document.getElementById('previewArea').classList.remove('show');
-  document.getElementById('controls').classList.remove('show');
-  document.getElementById('actions').classList.remove('show');
+  dropzone.classList.remove('hidden');
+  compare.classList.add('hidden');
+  compare.classList.remove('has-image', 'comparing');
+  panel.classList.add('is-idle');
+  downloadBtn.disabled = true;
+  resetBtn.classList.add('hidden');
+  outInfo.textContent = '1024 × 1024 PNG';
+  stageHint.textContent = 'Nothing is uploaded — the image never leaves your device.';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  octx.clearRect(0, 0, origCanvas.width, origCanvas.height);
 });
 
 // Community Ideas widget moved to crypto.wick.pics/troll on 2026-05-18.

@@ -23,3 +23,10 @@ Thumbs.db
 # Logs
 *.log
 *.tmp
+
+# Internal strategy — this repo IS the public site (GitHub Pages), so anything
+# committed here is fetchable at https://pfp.wick.pics/<path>. The master plan
+# holds funnel thinking, KPIs and risks and must stay local. Permanent copy lives
+# in ~/projects/pfp-wick-pics/. (Same class of mistake as hype's master plan,
+# which sat publicly deployed for weeks — see WEB_DESIGN_GUIDE field notes.)
+PFP-MASTER-PLAN.md
