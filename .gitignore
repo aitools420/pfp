@@ -30,3 +30,6 @@ Thumbs.db
 # in ~/projects/pfp-wick-pics/. (Same class of mistake as hype's master plan,
 # which sat publicly deployed for weeks — see WEB_DESIGN_GUIDE field notes.)
 PFP-MASTER-PLAN.md
+
+# Lighthouse output — build artefact, and this repo IS the public site
+.unlighthouse/

@@ -97,29 +97,41 @@
     .dropzone-error.show{display:block}
     .hidden{display:none!important}
 
-    /* ---------- compare : the Squoosh move, adapted ---------- */
-    .compare{position:relative;width:min(74vh,520px);max-width:100%;aspect-ratio:1;
+    /* ---------- the work canvas ---------- */
+    .canvas-wrap{position:relative;width:min(74vh,520px);max-width:100%;aspect-ratio:1;
       touch-action:none;user-select:none;-webkit-user-select:none}
-    .compare canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-    #origCanvas{z-index:1}
-    #canvas{z-index:2;cursor:grab;clip-path:inset(0 0 0 var(--split,0%))}
+    .canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #canvas{cursor:grab}
     #canvas.dragging{cursor:grabbing}
-    .divider{position:absolute;top:0;bottom:0;left:var(--split,0%);width:2px;
-      background:rgba(255,255,255,.85);z-index:3;pointer-events:none;
-      box-shadow:0 0 0 1px rgba(0,0,0,.45);opacity:0;transition:opacity .2s var(--ease)}
-    .compare.has-image .divider{opacity:1}
-    .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
-      background:rgba(10,12,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-      display:grid;place-items:center;color:#fff;cursor:ew-resize;pointer-events:auto;
-      touch-action:none;padding:0}
-    .grip:active{cursor:grabbing}
-    .cmp-tag{position:absolute;top:10px;z-index:3;font-size:10.5px;font-weight:500;letter-spacing:.12em;
-      text-transform:uppercase;color:#fff;background:rgba(10,12,16,.6);padding:3px 8px;border-radius:5px;
-      -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s var(--ease)}
-    .cmp-tag--l{left:10px}
-    .cmp-tag--r{right:10px}
-    .compare.comparing .cmp-tag{opacity:1}
+
+    /* ---------- size reality check ----------
+       An avatar is seen at 40px far more often than at 400. Two rows because a
+       ring that reads beautifully on light chrome can vanish on dark chrome.
+       flex:0 0 auto is load-bearing: overflow-x:auto makes the Y axis a scroll
+       container too, so a squeezed box would silently clip its own labels
+       instead of the canvas giving up its height. */
+    .sizes{flex:0 0 auto;align-self:stretch;min-width:0;
+      overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:2px}
+    .sizes__cap{margin:0 0 9px;font-size:11px;line-height:1.4;color:var(--ink-3);text-align:center}
+    .sizes__in{display:flex;gap:10px;justify-content:center;width:max-content;min-width:100%;margin:0 auto}
+    .szrow{flex:0 0 auto;border-radius:12px;padding:9px 13px 11px;border:1px solid var(--line)}
+    .szrow--light{background:#EDEFF2;border-color:#D7DBE1}
+    .szrow--dark{background:#0E1013;border-color:rgba(255,255,255,.10)}
+    .szrow__tag{display:block;margin-bottom:8px;font-size:9.5px;font-weight:500;
+      letter-spacing:.14em;text-transform:uppercase}
+    .szrow--light .szrow__tag{color:#5A6270}
+    .szrow--dark .szrow__tag{color:var(--ink-3)}
+    .szrow__items{display:flex;align-items:flex-end;justify-content:center;gap:12px}
+    .sz{display:flex;flex-direction:column;align-items:center;gap:4px}
+    .sz canvas{display:block}
+    .sz--128 canvas{width:128px;height:128px}
+    .sz--64 canvas{width:64px;height:64px}
+    .sz--40 canvas{width:40px;height:40px}
+    .sz--32 canvas{width:32px;height:32px}
+    .sz__n{margin-top:4px;font-size:10.5px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+    .sz__w{font-size:9.5px;line-height:1.15;white-space:nowrap}
+    .szrow--light .sz__n{color:#2C313A} .szrow--light .sz__w{color:#5A6270}
+    .szrow--dark .sz__n{color:var(--ink-2)} .szrow--dark .sz__w{color:var(--ink-3)}
 
     /* ---------- panel : controls docked, always visible ---------- */
     .panel{display:flex;flex-direction:column;min-height:0;
@@ -177,7 +189,13 @@
       .pill:hover{transform:scale(1.12)}
       .btn--primary:hover:not(:disabled){background:#5bff5b}
       .btn--ghost:hover{border-color:var(--line-2);color:var(--ink)}
-      .grip:hover{border-color:var(--green)}
+    }
+
+    /* Desktop has no page scroll (body is overflow:hidden), so the canvas has to
+       hand the size strip its height back or the strip gets clipped away.
+       380px = topbar 52 + stage padding 44 + hint 18 + gaps 28 + strip ~225 + slack. */
+    @media (min-width:861px){
+      .stage.has-strip .canvas-wrap{width:clamp(150px,calc(100vh - 380px),520px)}
     }
 
     /* ---------- phone : stage on top, controls below, both reachable ---------- */
@@ -188,7 +206,9 @@
       .topbar__spacer{margin-left:auto}
       .shell{display:block;height:auto}
       .stage{padding:16px 14px 10px;gap:11px}
-      .dropzone,.compare{width:min(78vw,420px)}
+      .dropzone,.canvas-wrap{width:min(78vw,420px)}
+      /* the two chrome rows stack instead of sitting side by side */
+      .sizes__in{flex-direction:column;align-items:stretch}
       .panel{border-left:0;border-top:1px solid var(--line)}
       /* The action bar sticks so Download is always in reach — which means the
          controls above it need room to clear it, or the last slider sits under it. */
@@ -235,22 +255,36 @@
       <input type="file" id="fileInput" accept="image/*" class="hidden">
     </div>
 
-    <div class="compare hidden" id="compare">
-      <canvas id="origCanvas" width="400" height="400" aria-hidden="true"></canvas>
+    <div class="canvas-wrap hidden" id="canvasWrap">
       <canvas id="canvas" width="400" height="400" aria-label="Your profile picture with the ring applied"></canvas>
-      <span class="cmp-tag cmp-tag--l">Original</span>
-      <span class="cmp-tag cmp-tag--r">Ringed</span>
-      <div class="divider" id="divider">
-        <button class="grip" id="grip" aria-label="Drag to compare the original with the ringed version">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/>
-          </svg>
-        </button>
-      </div>
     </div>
 
     <p class="stage__hint" id="stageHint">Nothing is uploaded &mdash; the image never leaves your device.</p>
+
+    <section class="sizes hidden" id="sizes" aria-label="How the ring reads at real avatar sizes">
+      <p class="sizes__cap">A ring that looks great at 400px can be a smudge at 40px &mdash; and a dark ring
+        disappears on dark chrome. Here it is at the sizes people actually see it.</p>
+      <div class="sizes__in">
+        <div class="szrow szrow--light">
+          <span class="szrow__tag">Light app</span>
+          <div class="szrow__items">
+            <div class="sz sz--128"><canvas data-px="128" width="128" height="128" aria-hidden="true"></canvas><span class="sz__n">128px</span><span class="sz__w">Profile card</span></div>
+            <div class="sz sz--64"><canvas data-px="64" width="64" height="64" aria-hidden="true"></canvas><span class="sz__n">64px</span><span class="sz__w">Chat header</span></div>
+            <div class="sz sz--40"><canvas data-px="40" width="40" height="40" aria-hidden="true"></canvas><span class="sz__n">40px</span><span class="sz__w">Telegram list</span></div>
+            <div class="sz sz--32"><canvas data-px="32" width="32" height="32" aria-hidden="true"></canvas><span class="sz__n">32px</span><span class="sz__w">X reply</span></div>
+          </div>
+        </div>
+        <div class="szrow szrow--dark">
+          <span class="szrow__tag">Dark app</span>
+          <div class="szrow__items">
+            <div class="sz sz--128"><canvas data-px="128" width="128" height="128" aria-hidden="true"></canvas><span class="sz__n">128px</span><span class="sz__w">Profile card</span></div>
+            <div class="sz sz--64"><canvas data-px="64" width="64" height="64" aria-hidden="true"></canvas><span class="sz__n">64px</span><span class="sz__w">Chat header</span></div>
+            <div class="sz sz--40"><canvas data-px="40" width="40" height="40" aria-hidden="true"></canvas><span class="sz__n">40px</span><span class="sz__w">Telegram list</span></div>
+            <div class="sz sz--32"><canvas data-px="32" width="32" height="32" aria-hidden="true"></canvas><span class="sz__n">32px</span><span class="sz__w">X reply</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <aside class="panel is-idle" id="panel" aria-label="Ring controls">
@@ -321,8 +355,6 @@ const SIZE = 1024;        // output resolution
 const DISPLAY = 400;      // preview size
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
-const origCanvas = document.getElementById('origCanvas');
-const octx = origCanvas.getContext('2d');
 
 let sourceImg = null;
 let currentStyle = 'wick';
@@ -418,10 +450,9 @@ function hexPath(c, cx, cy, r) {
   c.closePath();
 }
 
-/* Geometry shared by the ringed render and the original-side render, so the two
-   halves of the compare line up pixel for pixel. The image is fitted to the
-   INNER radius in both — the only difference is whether the ring is painted
-   over the outer annulus. Anything else and the split would visibly jump. */
+/* Where the source image lands: fitted to the INNER radius (the hole the ring
+   leaves), scaled by zoom, offset by the pan. Pan is stored in DISPLAY-space
+   pixels, so it is scaled by sz/DISPLAY for the 1024 export. */
 function imageBox(sz, innerR) {
   const scale = zoomPct / 100;
   const imgAspect = sourceImg.width / sourceImg.height;
@@ -431,30 +462,6 @@ function imageBox(sz, innerR) {
   else { drawW = fitD * scale; drawH = drawW / imgAspect; }
   const k = sz / DISPLAY;
   return { drawW, drawH, x: sz / 2 - drawW / 2 + panX * k, y: sz / 2 - drawH / 2 + panY * k };
-}
-
-function shapePath(c, sz, r, shape) {
-  const center = sz / 2;
-  const inset = center - r;
-  if (shape === 'hexagon') hexPath(c, center, center, r);
-  else if (shape === 'square') { c.beginPath(); c.roundRect(inset, inset, r * 2, r * 2, Math.max(0, sz * 0.06 - inset)); }
-  else { c.beginPath(); c.arc(center, center, r, 0, Math.PI * 2); }
-}
-
-/* The original half: same crop, same scale, no ring. */
-function renderOriginal(outputSize) {
-  if (!sourceImg) return;
-  const sz = outputSize || DISPLAY;
-  origCanvas.width = sz; origCanvas.height = sz;
-  octx.clearRect(0, 0, sz, sz);
-  const outerR = sz / 2;
-  const innerR = outerR - sz * (ringPct / 100);
-  octx.save();
-  shapePath(octx, sz, outerR, currentShape);
-  octx.clip();
-  const b = imageBox(sz, innerR);
-  octx.drawImage(sourceImg, b.x, b.y, b.drawW, b.drawH);
-  octx.restore();
 }
 
 function render(outputSize) {
@@ -621,7 +628,7 @@ function render(outputSize) {
   ctx.drawImage(sourceImg, b.x, b.y, b.drawW, b.drawH);
   ctx.restore();
 
-  if (!outputSize) { renderOriginal(); scheduleSize(); }
+  if (!outputSize) { scheduleSizes(); scheduleSize(); }
 }
 
 /* ---------- live output readout (the Squoosh habit: always say what you'll get) ----------
@@ -650,39 +657,38 @@ function scheduleSize() {
   }, 280);
 }
 
-/* ---------- compare divider ---------- */
-const compare = document.getElementById('compare');
-const divider = document.getElementById('divider');
-const grip = document.getElementById('grip');
-let splitPct = 0;   // 0 = fully ringed (the product); drag right to reveal the original
-function setSplit(p) {
-  splitPct = Math.max(0, Math.min(100, p));
-  compare.style.setProperty('--split', splitPct + '%');
-  compare.classList.toggle('comparing', splitPct > 1);
+/* ---------- size reality check ----------
+   The question this tool could not answer before: does the ring survive at the
+   size an avatar is actually seen at? Each tile is the FINISHED main canvas
+   scaled down with drawImage — no second ring render, so it costs one cheap
+   blit per tile per change. Backing store is device pixels (a 40px avatar on a
+   2x phone really is 80 device px) while the CSS box stays the honest size.
+   Passive preview: no controls, nothing here feeds back into the export. */
+const stage = document.querySelector('.stage');
+const sizes = document.getElementById('sizes');
+const sizeTiles = [...sizes.querySelectorAll('canvas')];
+let stripTimer = null;
+function paintSizes() {
+  if (!sourceImg) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  for (const tile of sizeTiles) {
+    const px = Math.round(parseInt(tile.dataset.px, 10) * dpr);
+    if (tile.width !== px) { tile.width = px; tile.height = px; }
+    const c = tile.getContext('2d');
+    c.clearRect(0, 0, px, px);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(canvas, 0, 0, px, px);
+  }
 }
-function gripPointerMove(e) {
-  const r = compare.getBoundingClientRect();
-  if (!r.width) return;
-  setSplit(((e.clientX - r.left) / r.width) * 100);
+// Debounced: a slider drag fires render() per pixel of travel, and eight blits
+// per tick is work nobody sees. 90ms still reads as live.
+function scheduleSizes() {
+  clearTimeout(stripTimer);
+  stripTimer = setTimeout(paintSizes, 90);
 }
-grip.addEventListener('pointerdown', e => {
-  e.preventDefault(); e.stopPropagation();
-  grip.setPointerCapture(e.pointerId);
-  grip.addEventListener('pointermove', gripPointerMove);
-});
-grip.addEventListener('pointerup', e => {
-  grip.releasePointerCapture(e.pointerId);
-  grip.removeEventListener('pointermove', gripPointerMove);
-});
-grip.addEventListener('pointercancel', () => grip.removeEventListener('pointermove', gripPointerMove));
-// Keyboard: the divider is a real control, not a mouse-only affordance.
-grip.addEventListener('keydown', e => {
-  const step = e.shiftKey ? 10 : 4;
-  if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(splitPct - step); }
-  else if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(splitPct + step); }
-  else if (e.key === 'Home') { e.preventDefault(); setSplit(0); }
-  else if (e.key === 'End') { e.preventDefault(); setSplit(100); }
-});
+function clearSizes() {
+  for (const tile of sizeTiles) tile.getContext('2d').clearRect(0, 0, tile.width, tile.height);
+}
 
 /* Real disabled state, not just a dimmed look: assistive tech and keyboard users
    should not land on controls that cannot do anything yet. */
@@ -694,6 +700,7 @@ setControlsEnabled(false);
 
 // File handling
 const dropzone = document.getElementById('dropzone');
+const canvasWrap = document.getElementById('canvasWrap');
 const fileInput = document.getElementById('fileInput');
 const panel = document.getElementById('panel');
 const downloadBtn = document.getElementById('downloadBtn');
@@ -739,17 +746,17 @@ function loadImage(file) {
       sourceImg = img;
       panX = 0; panY = 0;
       setZoom(100);
-      setSplit(0);
       document.getElementById('dropzoneError').classList.remove('show');
       render();
       dropzone.classList.add('hidden');
-      compare.classList.remove('hidden');
-      compare.classList.add('has-image');
+      canvasWrap.classList.remove('hidden');
+      sizes.classList.remove('hidden');
+      stage.classList.add('has-strip');
       panel.classList.remove('is-idle');
       setControlsEnabled(true);
       downloadBtn.disabled = false;
       resetBtn.classList.remove('hidden');
-      stageHint.innerHTML = 'Drag the picture to reposition &middot; scroll to zoom &middot; drag the <b>handle</b> across to compare with the original';
+      stageHint.innerHTML = 'Drag the picture to reposition &middot; scroll to zoom &middot; <b>check the small sizes below</b>';
     };
     img.onerror = () => showError(isHeic
       ? "This browser can't open HEIC photos — in Photos use Share → Copy, then paste here, or convert to JPG first."
@@ -928,7 +935,7 @@ canvas.addEventListener('touchend', e => {
 //   iOS Safari ignores the <a download> attribute, so the old data-URL anchor did nothing there).
 // - Desktop: a real download via an object URL on an anchor that's actually in the DOM.
 // - Fallback: the original data-URL path if toBlob is unavailable.
-// The compare divider is CSS-only, so it never affects what gets exported.
+// The size strip only ever reads from the canvas, so it never affects the export.
 downloadBtn.addEventListener('click', () => {
   if (!sourceImg) return;
   render(SIZE);
@@ -970,8 +977,9 @@ resetBtn.addEventListener('click', () => {
   fileInput.value = '';
   document.getElementById('dropzoneError').classList.remove('show');
   dropzone.classList.remove('hidden');
-  compare.classList.add('hidden');
-  compare.classList.remove('has-image', 'comparing');
+  canvasWrap.classList.add('hidden');
+  sizes.classList.add('hidden');
+  stage.classList.remove('has-strip');
   panel.classList.add('is-idle');
   setControlsEnabled(false);
   downloadBtn.disabled = true;
@@ -979,7 +987,7 @@ resetBtn.addEventListener('click', () => {
   outInfo.textContent = '1024 × 1024 PNG';
   stageHint.textContent = 'Nothing is uploaded — the image never leaves your device.';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  octx.clearRect(0, 0, origCanvas.width, origCanvas.height);
+  clearSizes();
 });
 
 // Community Ideas widget moved to crypto.wick.pics/troll on 2026-05-18.
