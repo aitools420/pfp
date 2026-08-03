@@ -494,50 +494,61 @@ function render(outputSize) {
   }
 
   function drawCamoFill() {
-    // WARTIME camo v2 (Chef 18356: "goes blurry when the ring is thick"). The old version
-    // composited soft-edged radial blobs whose size scaled with ring width — at thick rings the
-    // alpha fades overlapped into watercolor mush. Real camo is HARD-edged irregular patches, so:
-    //  · patches are wobbly closed curves with crisp fills, elongated along the ring's flow;
-    //  · a thicker ring gets MORE patches (1–4 radial bands), never stretched ones;
-    //  · every wobble comes from a seeded hash of the patch index — no Math.random, the pattern
-    //    must not flicker while the thickness slider drags, and rotate spins it as one fabric.
+    // WARTIME camo v3 (Chef 18359: "more random in shapes and positions and sizes"). v2 laid
+    // uniform patches in tidy bands — readable as a repeating texture. Real woodland camo has a
+    // heavy-tailed mix: sprawling fields with small islands on top, scattered unevenly. So:
+    //  · sizes draw from a cubed distribution (most small-mid, a few 3× monsters spanning bands);
+    //  · positions scatter freely over the whole annulus (gaps show the olive base — that IS the
+    //    field colour), radius and angle both seeded-random;
+    //  · shapes vary vertex count (5–9), wobble depth, aspect and ORIENTATION per patch;
+    //  · big patches paint first, islands on top. Still fully seeded — no Math.random, no
+    //    flicker under the sliders; rotate spins the whole fabric.
     ctx.fillStyle = '#4b5320';
     ctx.fillRect(0, 0, sz, sz);
     const P = ['#2f3517', '#3e2a1d', '#8b7a52', '#1f2410', '#5b6a3a'];
     const seeded = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const rotRad = rotateDeg * Math.PI / 180;
-    const bands = Math.max(1, Math.min(4, Math.round(ringW / (sz * 0.07))));
-    const bandW = ringW / bands;
-    for (let j = 0; j < bands; j++) {
-      const bandR = innerR + bandW * (j + 0.5);
-      const n = Math.min(220, Math.max(10, Math.round((2 * Math.PI * bandR) / (bandW * 1.05))));
-      for (let i = 0; i < n; i++) {
-        const s0 = j * 977 + i * 13;
-        const ang = ((i + seeded(s0) * 0.9) / n) * Math.PI * 2 - Math.PI / 2 + rotRad;
-        const rr = bandR + (seeded(s0 + 1) - 0.5) * bandW * 0.5;
-        const cx = center + Math.cos(ang) * rr;
-        const cy = center + Math.sin(ang) * rr;
-        const base = bandW * (0.5 + seeded(s0 + 2) * 0.45);
-        const col = P[Math.floor(seeded(s0 + 3) * P.length)];
-        // local ellipse frame elongated along the ring tangent, so patches follow the fabric
-        const t = ang + Math.PI / 2, ct = Math.cos(t), st = Math.sin(t);
-        const K = 7, pts = [];
-        for (let k = 0; k < K; k++) {
-          const a = (k / K) * Math.PI * 2;
-          const w = base * (0.55 + seeded(s0 + 4 + k) * 0.7);
-          const lx = Math.cos(a) * w * 1.45, ly = Math.sin(a) * w * 0.8;
-          pts.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
-        }
-        ctx.beginPath();
-        ctx.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
-        for (let k = 1; k <= K; k++) {
-          const p = pts[k % K], q = pts[(k + 1) % K];
-          ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
-        }
-        ctx.closePath();
-        ctx.fillStyle = col;
-        ctx.fill();
+    const midR = (innerR + outerR) / 2;
+    const unit = Math.max(ringW * 0.42, sz * 0.02);
+    const annulus = Math.PI * (outerR * outerR - innerR * innerR);
+    const N = Math.min(320, Math.max(24, Math.round(annulus / (unit * unit * 2.4))));
+    const patches = [];
+    for (let i = 0; i < N; i++) {
+      const s0 = i * 17;
+      const size = unit * (0.4 + 2.4 * Math.pow(seeded(s0), 3) + seeded(s0 + 1) * 0.5);
+      const ang = seeded(s0 + 2) * Math.PI * 2 + rotRad;
+      const rr = innerR - size * 0.25 + seeded(s0 + 3) * (ringW + size * 0.5);
+      patches.push({ s0, size, ang, rr });
+    }
+    patches.sort((a, b) => b.size - a.size);   // fields first, islands on top
+    for (const pt of patches) {
+      const { s0, size, ang, rr } = pt;
+      const cx = center + Math.cos(ang) * rr;
+      const cy = center + Math.sin(ang) * rr;
+      const col = P[Math.floor(seeded(s0 + 4) * P.length)];
+      // orientation: mostly flowing with the ring but jittered, sometimes fully random
+      const t = (seeded(s0 + 5) < 0.6)
+        ? ang + Math.PI / 2 + (seeded(s0 + 6) - 0.5) * 1.1
+        : seeded(s0 + 6) * Math.PI * 2;
+      const aspect = 1.1 + seeded(s0 + 7) * 0.9;
+      const ct = Math.cos(t), st = Math.sin(t);
+      const K = 5 + Math.floor(seeded(s0 + 8) * 5);
+      const pts = [];
+      for (let k = 0; k < K; k++) {
+        const a = (k / K) * Math.PI * 2;
+        const w = size * (0.45 + seeded(s0 + 9 + k) * 0.85);
+        const lx = Math.cos(a) * w * aspect, ly = Math.sin(a) * w / aspect;
+        pts.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
       }
+      ctx.beginPath();
+      ctx.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+      for (let k = 1; k <= K; k++) {
+        const p = pts[k % K], q = pts[(k + 1) % K];
+        ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+      }
+      ctx.closePath();
+      ctx.fillStyle = col;
+      ctx.fill();
     }
   }
 
