@@ -494,7 +494,7 @@ function render(outputSize) {
   }
 
   function drawCamoFill() {
-    // WARTIME camo v4 (Chef 18359: "more random in shapes and positions and sizes"). v2 laid
+    // WARTIME camo v5 (Chef 18359: "more random in shapes and positions and sizes"). v2 laid
     // uniform patches in tidy bands — readable as a repeating texture. Real woodland camo has a
     // heavy-tailed mix: sprawling fields with small islands on top, scattered unevenly. So:
     //  · sizes draw from a cubed distribution (most small-mid, a few 3× monsters spanning bands);
@@ -503,8 +503,15 @@ function render(outputSize) {
     //  · shapes vary vertex count (5–9), wobble depth, aspect and ORIENTATION per patch;
     //  · big patches paint first, islands on top. Still fully seeded — no Math.random, no
     //    flicker under the sliders; rotate spins the whole fabric.
-    ctx.fillStyle = '#4b5320';
-    ctx.fillRect(0, 0, sz, sz);
+    // v5 (Chef 18367): a very slight blur — patches render sharp on an offscreen layer, then
+    // composite through ONE blur pass sized to the canvas (≈1.4px on the 400px preview, scales
+    // with the 1024 export). Reads as printed-fabric dye bleed; the ring's clip edge stays crisp
+    // because paintRing clips after this fill.
+    const oc = document.createElement('canvas'); oc.width = oc.height = sz;
+    const octx = oc.getContext('2d');
+    const mainCtx = ctx, ctxSwap = octx;
+    ctxSwap.fillStyle = '#4b5320';
+    ctxSwap.fillRect(0, 0, sz, sz);
     const P = ['#2f3517', '#3e2a1d', '#8b7a52', '#1f2410', '#5b6a3a'];
     const seeded = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const rotRad = rotateDeg * Math.PI / 180;
@@ -544,16 +551,21 @@ function render(outputSize) {
         const lx = Math.cos(a) * w * aspect, ly = Math.sin(a) * w / aspect;
         pts.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
       }
-      ctx.beginPath();
-      ctx.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+      ctxSwap.beginPath();
+      ctxSwap.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
       for (let k = 1; k <= K; k++) {
         const p = pts[k % K], q = pts[(k + 1) % K];
-        ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+        ctxSwap.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
       }
-      ctx.closePath();
-      ctx.fillStyle = col;
-      ctx.fill();
+      ctxSwap.closePath();
+      ctxSwap.fillStyle = col;
+      ctxSwap.fill();
     }
+    mainCtx.save();
+    mainCtx.filter = 'blur(' + (sz * 0.0035).toFixed(2) + 'px)';
+    mainCtx.drawImage(oc, 0, 0);
+    mainCtx.restore();
+    mainCtx.filter = 'none';
   }
 
   function paintRing(fillFn, clipShape) {
