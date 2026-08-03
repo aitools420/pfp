@@ -494,57 +494,50 @@ function render(outputSize) {
   }
 
   function drawCamoFill() {
-    // Olive-drab base coat
+    // WARTIME camo v2 (Chef 18356: "goes blurry when the ring is thick"). The old version
+    // composited soft-edged radial blobs whose size scaled with ring width — at thick rings the
+    // alpha fades overlapped into watercolor mush. Real camo is HARD-edged irregular patches, so:
+    //  · patches are wobbly closed curves with crisp fills, elongated along the ring's flow;
+    //  · a thicker ring gets MORE patches (1–4 radial bands), never stretched ones;
+    //  · every wobble comes from a seeded hash of the patch index — no Math.random, the pattern
+    //    must not flicker while the thickness slider drags, and rotate spins it as one fabric.
     ctx.fillStyle = '#4b5320';
     ctx.fillRect(0, 0, sz, sz);
-    // 22 hand-placed blobs at varied radii / sizes. Hardcoded so the pattern
-    // is stable across renders (no flicker on slider drag) yet looks irregular.
-    // Each entry: { angle (deg), radial multiplier off ring-midpoint, size scale, color }.
-    const ringMidR = (outerR + innerR) / 2;
-    const blobBase = Math.max(ringW * 1.5, sz * 0.022);
-    const blobs = [
-      // deep olive — darker shadows
-      [  18, 0.94, 1.20, '#2f3517'],
-      [  72, 1.08, 0.90, '#2f3517'],
-      [ 138, 0.92, 1.40, '#2f3517'],
-      [ 215, 1.05, 1.10, '#2f3517'],
-      [ 305, 0.98, 1.30, '#2f3517'],
-      // brown — warm patches
-      [  42, 0.90, 1.10, '#3e2a1d'],
-      [ 108, 1.04, 0.85, '#3e2a1d'],
-      [ 168, 0.96, 1.25, '#3e2a1d'],
-      [ 248, 1.06, 1.00, '#3e2a1d'],
-      [ 332, 0.92, 1.15, '#3e2a1d'],
-      // khaki tan — highlights
-      [  58, 1.10, 0.70, '#8b7a52'],
-      [ 125, 0.88, 0.85, '#8b7a52'],
-      [ 195, 1.07, 0.60, '#8b7a52'],
-      [ 270, 0.94, 0.90, '#8b7a52'],
-      [ 350, 1.08, 0.75, '#8b7a52'],
-      // near-black — deepest shadow
-      [  92, 0.93, 0.50, '#1f2410'],
-      [ 180, 1.06, 0.55, '#1f2410'],
-      [ 258, 0.91, 0.45, '#1f2410'],
-      [  10, 1.04, 0.60, '#1f2410'],
-      // mid olive — connective tissue
-      [ 158, 1.02, 0.95, '#5b6a3a'],
-      [ 290, 1.00, 1.05, '#5b6a3a'],
-      [  45, 1.06, 0.85, '#5b6a3a'],
-    ];
+    const P = ['#2f3517', '#3e2a1d', '#8b7a52', '#1f2410', '#5b6a3a'];
+    const seeded = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const rotRad = rotateDeg * Math.PI / 180;
-    for (let i = 0; i < blobs.length; i++) {
-      const b = blobs[i];
-      // -90° because canvas 0° points right but ring "12 o'clock" is up.
-      const ang = (b[0] - 90) * Math.PI / 180 + rotRad;
-      const cx = center + Math.cos(ang) * ringMidR * b[1];
-      const cy = center + Math.sin(ang) * ringMidR * b[1];
-      const size = blobBase * b[2] * 2.2;
-      const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, size);
-      rg.addColorStop(0.00, b[3]);
-      rg.addColorStop(0.55, b[3]);
-      rg.addColorStop(1.00, b[3] + '00');
-      ctx.fillStyle = rg;
-      ctx.fillRect(cx - size, cy - size, size * 2, size * 2);
+    const bands = Math.max(1, Math.min(4, Math.round(ringW / (sz * 0.07))));
+    const bandW = ringW / bands;
+    for (let j = 0; j < bands; j++) {
+      const bandR = innerR + bandW * (j + 0.5);
+      const n = Math.min(220, Math.max(10, Math.round((2 * Math.PI * bandR) / (bandW * 1.05))));
+      for (let i = 0; i < n; i++) {
+        const s0 = j * 977 + i * 13;
+        const ang = ((i + seeded(s0) * 0.9) / n) * Math.PI * 2 - Math.PI / 2 + rotRad;
+        const rr = bandR + (seeded(s0 + 1) - 0.5) * bandW * 0.5;
+        const cx = center + Math.cos(ang) * rr;
+        const cy = center + Math.sin(ang) * rr;
+        const base = bandW * (0.5 + seeded(s0 + 2) * 0.45);
+        const col = P[Math.floor(seeded(s0 + 3) * P.length)];
+        // local ellipse frame elongated along the ring tangent, so patches follow the fabric
+        const t = ang + Math.PI / 2, ct = Math.cos(t), st = Math.sin(t);
+        const K = 7, pts = [];
+        for (let k = 0; k < K; k++) {
+          const a = (k / K) * Math.PI * 2;
+          const w = base * (0.55 + seeded(s0 + 4 + k) * 0.7);
+          const lx = Math.cos(a) * w * 1.45, ly = Math.sin(a) * w * 0.8;
+          pts.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
+        }
+        ctx.beginPath();
+        ctx.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+        for (let k = 1; k <= K; k++) {
+          const p = pts[k % K], q = pts[(k + 1) % K];
+          ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+        }
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+      }
     }
   }
 
