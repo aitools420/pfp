@@ -494,7 +494,7 @@ function render(outputSize) {
   }
 
   function drawCamoFill() {
-    // WARTIME camo v3 (Chef 18359: "more random in shapes and positions and sizes"). v2 laid
+    // WARTIME camo v4 (Chef 18359: "more random in shapes and positions and sizes"). v2 laid
     // uniform patches in tidy bands — readable as a repeating texture. Real woodland camo has a
     // heavy-tailed mix: sprawling fields with small islands on top, scattered unevenly. So:
     //  · sizes draw from a cubed distribution (most small-mid, a few 3× monsters spanning bands);
@@ -530,13 +530,17 @@ function render(outputSize) {
       const t = (seeded(s0 + 5) < 0.6)
         ? ang + Math.PI / 2 + (seeded(s0 + 6) - 0.5) * 1.1
         : seeded(s0 + 6) * Math.PI * 2;
-      const aspect = 1.1 + seeded(s0 + 7) * 0.9;
+      const aspect = 1.05 + seeded(s0 + 7) * 0.45;
       const ct = Math.cos(t), st = Math.sin(t);
-      const K = 5 + Math.floor(seeded(s0 + 8) * 5);
+      // v4 (Chef 18363: "more blob style"): rounder amoebas — more vertices, gentler radius
+      // wobble, and one neighbour-smoothing pass so no spiky lobes survive.
+      const K = 7 + Math.floor(seeded(s0 + 8) * 4);
+      const raw = [];
+      for (let k = 0; k < K; k++) raw.push(size * (0.6 + seeded(s0 + 9 + k) * 0.55));
       const pts = [];
       for (let k = 0; k < K; k++) {
         const a = (k / K) * Math.PI * 2;
-        const w = size * (0.45 + seeded(s0 + 9 + k) * 0.85);
+        const w = (raw[(k + K - 1) % K] + 2 * raw[k] + raw[(k + 1) % K]) / 4;
         const lx = Math.cos(a) * w * aspect, ly = Math.sin(a) * w / aspect;
         pts.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
       }
