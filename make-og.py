@@ -1,118 +1,28 @@
 #!/usr/bin/env python3
-"""Compose og.png (1200x630) locally in the site's own colours.
-
-No image API, no key. The ring is drawn the same way the app draws it — a swept
-conic of the Green Wick stops — so the share card shows the actual product.
-Run:  python3 make-og.py   (needs Pillow; fonts are read from ./fonts as TTF is
-not shipped, so we use the woff2-free system fallback for text sizing only)
-"""
-import math, os
-from PIL import Image, ImageDraw, ImageFont
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
-W, H = 1200, 630
-BG, PANEL, INK, INK3, GREEN = "#14161c", "#1a1c24", "#F2F4F6", "#949CA8", "#00ff00"
-
-# Green Wick ring stops, same values as STYLES.wick in index.html
-STOPS = [(0.0, "#0a5c1a"), (0.2, "#10b840"), (0.4, "#1a4d2e"),
-         (0.6, "#22c55e"), (0.8, "#15803d"), (1.0, "#0a5c1a")]
-
-
-def hexrgb(h):
-    h = h.lstrip("#")
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def sweep(t):
-    """Colour at position t around the ring, linearly interpolated between stops."""
-    for i in range(len(STOPS) - 1):
-        a, b = STOPS[i], STOPS[i + 1]
-        if a[0] <= t <= b[0]:
-            f = 0 if b[0] == a[0] else (t - a[0]) / (b[0] - a[0])
-            ca, cb = hexrgb(a[1]), hexrgb(b[1])
-            return tuple(round(ca[j] + (cb[j] - ca[j]) * f) for j in range(3))
-    return hexrgb(STOPS[-1][1])
-
-
-im = Image.new("RGB", (W, H), BG)
-d = ImageDraw.Draw(im)
-
-# subtle top glow, matching the app's stage
-for y in range(260):
-    a = (1 - y / 260) * 0.055
-    d.line([(0, y), (W, y)], fill=tuple(round(hexrgb(BG)[i] + (0 if i != 1 else 255) * a) for i in range(3)))
-
-# ---- the ring, swept in 1-degree wedges at 4x then downsampled for clean edges
-S = 4
-R = 210
-box = Image.new("RGBA", (R * 2 * S, R * 2 * S), (0, 0, 0, 0))
-bd = ImageDraw.Draw(box)
-ring_px = int(R * 0.115)
-for deg in range(360):
-    t = deg / 360.0
-    bd.pieslice([0, 0, R * 2 * S - 1, R * 2 * S - 1], deg - 90, deg - 89 + 0.6,
-                fill=sweep(t) + (255,))
-# punch the middle out
-bd.ellipse([ring_px * S, ring_px * S, (R * 2 - ring_px) * S - 1, (R * 2 - ring_px) * S - 1],
-           fill=(0, 0, 0, 0))
-box = box.resize((R * 2, R * 2), Image.LANCZOS)
-
-cx, cy = 300, H // 2
-# inner disc so the ring reads as a PFP rather than a floating annulus
-d.ellipse([cx - R + ring_px, cy - R + ring_px, cx + R - ring_px, cy + R - ring_px], fill="#23262f")
-inner = R - ring_px
-for i in range(inner, 0, -3):          # soft vignette inside, no photo needed
-    v = 0.28 * (i / inner)
-    c = tuple(round(35 + (18 - 35) * (1 - v)) for _ in range(3))
-    d.ellipse([cx - i, cy - i, cx + i, cy + i], fill=c)
-im.paste(box, (cx - R, cy - R), box)
-
-# a person-shaped silhouette so the card reads as "profile picture"
-d.ellipse([cx - 52, cy - 96, cx + 52, cy + 8], fill="#2f333d")
-d.pieslice([cx - 104, cy + 6, cx + 104, cy + 232], 180, 360, fill="#2f333d")
-
-
-def font(sz, bold=False):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bold else ""),
-              "/usr/share/fonts/truetype/liberation/LiberationSans%s.ttf" % ("-Bold" if bold else "")):
-        if os.path.exists(p):
-            return ImageFont.truetype(p, sz)
-    return ImageFont.load_default()
-
-
-def caps(xy, text, f, fill, tr=4):
-    x, y = xy
-    for ch in text:
-        d.text((x, y), ch, font=f, fill=fill)
-        x += d.textlength(ch, font=f) + tr
-    return x
-
-
-TX = 620
-caps((TX, 168), "PFP.WICK.PICS", font(19, True), GREEN, 5)
-d.text((TX, 214), "Ring your profile", font=font(58, True), fill=INK)
-d.text((TX, 280), "picture.", font=font(58, True), fill=INK)
-def fit(text, y, size, fill, maxw=W - TX - 44):
-    """Shrink until it fits — a share card that runs off the edge gets cached for months."""
-    f = font(size)
-    while size > 12 and d.textlength(text, font=f) > maxw:
-        size -= 1
-        f = font(size)
-    d.text((TX, y), text, font=f, fill=fill)
-
-
-fit("8 community rings · 3 shapes · 1024×1024 PNG", 372, 24, "#B6BDC7")
-fit("Free, instant, and nothing is ever uploaded —", 410, 24, INK3)
-fit("the whole tool runs inside your browser.", 442, 24, INK3)
-
-# the eight community swatches, as on the panel
-sw = [("#22c55e", "#0a5c1a"), ("#ff8800", "#ff0000"), ("#00aaff", "#00ffff"),
-      ("#FF6B00", "#FF4500"), ("#00A8FF", "#9933FF"), ("#FF00FF", "#FFCC00"),
-      ("#ffe089", "#b07710"), ("#5b6a3a", "#2f3517")]
-for i, (a, b) in enumerate(sw):
-    x = TX + i * 44
-    d.ellipse([x, 508, x + 32, 540], fill=hexrgb(a), outline=hexrgb(b), width=3)
-
-out = os.path.join(ROOT, "og.png")
-im.save(out, "PNG", optimize=True)
-print(out, os.path.getsize(out) // 1024, "KB")
+"""Share cards and icons, made by the real page so they always match it.
+Usage: make-og.py [base url] [path to a real Chrome]. Then run build.py again (the page names each card by its hash)."""
+import sys, pathlib, base64
+from playwright.sync_api import sync_playwright
+H = pathlib.Path(__file__).parent; U = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:18458"; CH = sys.argv[2] if len(sys.argv) > 2 else None
+R = {"wick": "Green Wick", "warlord": "WARTIME", "fire": "Fire", "ice": "Ice", "tang": "Tang Gang", "pulse": "PulseChain", "hex": "HEX", "gold": "Golden Crumpets"}
+CSS = """*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;position:relative;display:block;min-height:0;color:var(--ink);--cx:324px;--cy:315px;background:repeating-radial-gradient(circle at var(--cx) var(--cy),var(--f) 0 88px,var(--f2) 88px 176px)}
+.big{position:absolute;left:44px;top:35px;width:560px;height:560px;filter:drop-shadow(0 22px 28px rgb(0 0 0/.35))}
+.t{position:absolute;left:652px;top:0;height:630px;width:510px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+h1{font:900 80px/1 Unbounded;letter-spacing:-.045em;margin:0}.n{font:800 29px/1.2 Unbounded;letter-spacing:-.02em}.u{font:600 28px/1.35 Figtree;color:var(--soft)}
+.all{--cx:366px}.all .g{position:absolute;left:36px;top:0;height:630px;width:660px;display:grid;grid-template-columns:repeat(4,152px);gap:26px 14px;align-content:center;justify-content:center}.all .g img{width:152px;height:152px;filter:drop-shadow(0 10px 14px rgb(0 0 0/.3))}.all .t{left:728px;width:440px}.all h1{font-size:68px}"""
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CH, args=["--headless=new", "--use-angle=gl", "--ignore-gpu-blocklist"] if CH else [])
+    g = b.new_context(viewport={"width": 1280, "height": 860}, bypass_csp=True, reduced_motion="reduce").new_page(); pics = {}
+    for k in R:
+        g.goto(f"{U}/{k}/"); g.click("#sample"); g.wait_for_timeout(900)
+        with g.expect_download() as d: g.click("#go")
+        pics[k] = "data:image/png;base64," + base64.b64encode(open(d.value.path(), "rb").read()).decode()
+    g.set_viewport_size({"width": 1200, "height": 630})
+    def shot(ring, html, name, cls=""):
+        g.goto(f"{U}/{ring}/"); g.evaluate("([h,c,s])=>{document.body.className=c;document.body.innerHTML=h;const e=document.createElement('style');e.textContent=s;document.head.append(e)}", [html, cls, CSS])
+        g.evaluate("Promise.all([document.fonts.load('900 80px Unbounded'),document.fonts.load('600 28px Figtree'),...[...document.images].map(i=>i.decode())])"); g.wait_for_timeout(200); g.screenshot(path=str(H / "og" / f"{name}.png"))
+    for k, n in R.items(): shot(k, f'<img class="big" src="{pics[k]}"><div class="t"><p class="n">{n}</p><h1>Put a ring on it.</h1><p class="u">pfp.wick.pics</p></div>', k)
+    order = ["wick", "fire", "ice", "tang", "pulse", "hex", "gold", "warlord"]
+    cells = "".join(f'<img src="{pics[k]}">' for k in order[:4]) + "".join(f'<img src="{pics[k]}">' for k in order[4:])
+    shot("wick", f'<div class="g">{cells}</div><div class="t"><h1>Put a ring on it.</h1><p class="u">Eight rings for your<br>profile picture<br>pfp.wick.pics</p></div>', "all", "all")
+    svg = (H / "favicon.svg").read_text(); q = b.new_page(viewport={"width": 180, "height": 180}); q.set_content(f'<body style="margin:0">{svg}'); q.screenshot(path=str(H / "og" / "icon-180.png"), omit_background=True); b.close()

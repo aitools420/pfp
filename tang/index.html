@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" data-ring="tang">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4ngf0Wgu3T9RyYAlBMJiY7GtqmnS9t5fHHIJ5QrJ9q8='; style-src 'sha256-LPYqBoMPIsdKDjtkdKrMbnr1dfPCtJH/HOhqfeGVWKE='; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Tang Gang PFP ring: put a ring on it</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Put the Tang Gang ring on your profile picture. Saves at 1024 × 1024. Free, and your picture never leaves your device.">
+<meta name="theme-color" content="#ffd84a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://pfp.wick.pics/tang/">
+<meta property="og:title" content="Tang Gang PFP ring: put a ring on it">
+<meta property="og:description" content="Put the Tang Gang ring on your profile picture. Saves at 1024 × 1024. Free, and your picture never leaves your device.">
+<meta property="og:url" content="https://pfp.wick.pics/tang/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pfp.wick.pics/og/tang.png?v=9610d26e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A profile picture inside a Tang Gang ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tang Gang PFP ring: put a ring on it">
+<meta name="twitter:description" content="Put the Tang Gang ring on your profile picture. Saves at 1024 × 1024. Free, and your picture never leaves your device.">
+<meta name="twitter:image" content="https://pfp.wick.pics/og/tang.png?v=9610d26e">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/og/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/unbounded-var.woff2" crossorigin>
+<style>@font-face{font-family:Unbounded;src:url(/fonts/unbounded-var.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* one field, one ink, per ring. --f2 is the second band tone, --soft the quieter text */
+:root{--f:#b9f2bd;--f2:#a9ebb0;--ink:#04280f;--soft:#1d5a2c;--on:#d6ffd4;--ease:cubic-bezier(.2,.8,.2,1);--cx:32vw;--cy:46vh}
+[data-ring=wick]{--f:#b9f2bd;--f2:#a9ebb0;--ink:#04280f;--soft:#1b5229;--on:#d6ffd4}
+[data-ring=warlord]{--f:#d3c394;--f2:#cab98a;--ink:#23260f;--soft:#4b4722;--on:#f1e6c2}
+[data-ring=fire]{--f:#43080a;--f2:#4e0b0c;--ink:#ffdca6;--soft:#f0a986;--on:#43080a}
+[data-ring=ice]{--f:#062a63;--f2:#0a3270;--ink:#dcf5ff;--soft:#a3cdef;--on:#062a63}
+[data-ring=tang]{--f:#ffd84a;--f2:#ffcf33;--ink:#3b1500;--soft:#683200;--on:#ffeaa0}
+[data-ring=pulse]{--f:#1b0f4d;--f2:#22145b;--ink:#e6e4ff;--soft:#b3abf2;--on:#1b0f4d}
+[data-ring=hex]{--f:#35002c;--f2:#400436;--ink:#ffe0f0;--soft:#eda6cd;--on:#35002c}
+[data-ring=gold]{--f:#4a0d22;--f2:#561129;--ink:#ffe9b8;--soft:#eab98f;--on:#4a0d22}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--f);-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:500 16px/1.45 Figtree,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:repeating-radial-gradient(circle at var(--cx) var(--cy),var(--f) 0 88px,var(--f2) 88px 176px) fixed;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+h1,p{margin:0}
+
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 40px 0}
+.mark{font:900 24px/1 Unbounded,sans-serif;letter-spacing:-.02em;text-decoration:none;padding:10px 0}
+.top nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;padding:12px 0}
+.top nav a:not(.buy):hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.top nav .buy{background:var(--ink);color:var(--on);padding:12px 20px;border-radius:99px;transition:transform .2s var(--ease)}
+
+.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:0 64px;padding:0 40px 32px;align-items:start;width:100%;max-width:1560px;margin:0 auto}
+.stage{position:sticky;top:0;min-height:calc(100dvh - 130px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:8px 0 16px}
+.disc{position:relative;width:min(100%,calc(100dvh - 176px));max-width:820px;aspect-ratio:1}
+.has .disc{width:min(100%,calc(100dvh - 330px))}
+.disc canvas{display:block;width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 26px 34px rgb(0 0 0/.30))}
+.disc[data-shape=square] canvas{border-radius:8%}
+.disc[data-shape=hexagon] canvas{border-radius:0}
+.has .disc canvas{cursor:grab;touch-action:none}
+.has .disc canvas.rim{cursor:ew-resize}
+.has .disc canvas.held{cursor:grabbing}
+.hole{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.has .hole{display:none}
+.pick{display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:none;padding:12px 18px;font:800 clamp(17px,2.1vw,27px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;text-wrap:balance;border-radius:24px}
+.pick svg{width:clamp(48px,6.4vw,84px);height:auto;aspect-ratio:1;padding:22%;border-radius:50%;background:var(--ink);fill:none;stroke:var(--on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease);box-sizing:border-box}
+.pick svg{padding:clamp(12px,1.6vw,21px)}
+.holehint{color:var(--soft)}
+.over .pick svg{transform:translateY(-8px) scale(1.12)}
+.link{border:0;background:none;padding:10px 4px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.link:hover{text-decoration-thickness:3px}
+.play{position:absolute;right:1%;bottom:1%;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:none;stroke:var(--on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.i-play{fill:var(--on)}
+.play[aria-pressed=false] .i-play,.play[aria-pressed=true] .i-pause{display:none}
+.err{max-width:46ch;text-align:center;font-weight:600;background:var(--ink);color:var(--on);border-radius:18px;padding:12px 20px}
+.err:empty{display:none}
+
+.apps{display:grid;grid-template-columns:auto auto;gap:10px 12px;justify-content:center;width:100%}
+.app-row{display:grid;grid-template-columns:72px auto;grid-template-rows:auto auto;gap:4px 16px;align-items:center;padding:12px 22px 12px 14px;border-radius:22px;font-size:14px;line-height:1.2}
+.app-row>canvas{grid-row:1/3}
+.app-row canvas{display:block}
+.light{background:#fff;color:#14181d}.light span{color:#59636e}
+.dark{background:#0e1621;color:#f2f5f8}.dark span{color:#9aa7b5}
+.msg{display:flex;align-items:center;gap:10px}
+.msg p b{display:block}
+.msg.small{gap:7px;font-size:12.5px}.msg.small p b{display:inline}
+.verdict{grid-column:1/3;text-align:center;font-weight:600;max-width:52ch;justify-self:center;text-wrap:balance;min-height:1.45em}
+
+.side{display:flex;flex-direction:column;gap:24px;padding:10px 0 0}
+.intro h1{font:900 52px/1 Unbounded,sans-serif;letter-spacing:-.04em;text-wrap:balance;margin-bottom:16px}
+.intro p{color:var(--soft);max-width:44ch;text-wrap:pretty}
+.ringgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.ringgrid label{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:13px;line-height:1.15;text-align:center;color:var(--soft)}
+.ringgrid input,.segin input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.ringgrid canvas{width:74px;height:74px;display:block;border-radius:50%;transition:transform .35s var(--ease)}
+.ringgrid label:hover canvas{transform:scale(1.07) rotate(14deg)}
+.ringgrid input:checked~canvas{transform:scale(1.13)}
+.ringgrid input:checked~span{color:var(--on);background:var(--ink)}
+.ringgrid span{padding:3px 9px;border-radius:99px;white-space:nowrap}
+.ringgrid input:focus-visible~canvas{outline:3px solid var(--ink);outline-offset:4px}
+
+.seg{display:grid;gap:8px}
+.seg legend{font-weight:600;margin-bottom:8px}
+.segin{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);border-radius:99px;padding:3px}
+.segin label{position:relative;display:grid;place-items:center;min-height:40px;border-radius:99px;font-weight:600;font-size:15px;text-align:center;line-height:1.1}
+.segin label:hover:not(:has(:checked)){background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.segin label:has(:checked){background:var(--ink);color:var(--on)}
+.segin label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+#shapes legend,#kinds legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.sliders{display:grid;grid-template-columns:auto 1fr 4.2ch;gap:2px 16px;align-items:center;font-weight:600}
+.sliders output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--f);border:7px solid var(--ink);transition:border-width .2s var(--ease)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:var(--f);border:7px solid var(--ink)}
+input[type=range]:active::-webkit-slider-thumb{border-width:11px}
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+
+.save{display:grid;gap:12px}
+.go{position:relative;overflow:hidden;min-height:64px;border:0;border-radius:99px;background:var(--ink);color:var(--on);font:800 19px/1.1 Unbounded,sans-serif;letter-spacing:-.02em;padding:12px 24px;transition:transform .2s var(--ease)}
+.go span{position:relative}
+.go i{position:absolute;inset:0;background:var(--soft);transform:scaleX(0);transform-origin:0 0}
+.go:disabled{cursor:progress}
+.go:not(:disabled):hover,.top nav .buy:hover{transform:scale(1.025)}
+.go:not(:disabled):active{transform:scale(.98)}
+.note{color:var(--soft);font-size:14.5px;text-align:center;text-wrap:balance}
+.again{display:flex;justify-content:center;gap:24px;font-size:15px}
+.legal{font-size:12px;line-height:1.55;color:var(--soft);max-width:720px;margin:0 auto;padding:18px 24px 24px;text-align:center}
+
+@media (min-width:981px){
+  .has .intro p{display:none}.has .intro h1{font-size:38px;margin:0}.has .side{gap:20px}
+}
+@media (min-width:981px) and (max-height:820px){.has .intro{display:none}.has .save{position:sticky;bottom:0;padding:8px 0 4px;background:linear-gradient(transparent,var(--f) 14px)}.intro h1{font-size:40px}.side,.has .side{gap:14px}.ringgrid{gap:8px}.ringgrid canvas{width:58px;height:58px}input[type=range]{height:34px}.has .go,.go{min-height:54px}}
+@media (min-width:981px) and (max-width:1160px){.app{grid-template-columns:minmax(0,1fr) 380px;gap:0 36px;padding-inline:28px}.top{padding-inline:28px}.app-row{padding-right:14px;gap:4px 10px}}
+@media (max-width:980px){
+  :root{--cx:50vw;--cy:260px}
+  .top{padding:8px 18px 0}
+  .app{display:block;padding:0 18px 8px}
+  .intro{text-align:center;display:grid;justify-items:center}
+  .stage{position:static;min-height:0;padding:0 0 6px;gap:14px}
+  .disc{width:min(100%,430px,56dvh);margin-top:6px}
+  .side{padding:14px 0 0;max-width:560px;margin:0 auto;gap:22px}
+  .intro h1{font-size:clamp(33px,10.4vw,56px);margin-bottom:10px}
+  /* once there is a picture the ring stays pinned and the controls slide under it */
+  .has .intro{display:none}
+  .has .app{display:flex;flex-direction:column;gap:22px;max-width:596px}
+  .has .stage,.has .side{display:contents}
+  .has .disc{position:sticky;top:8px;z-index:2;width:min(78vw,38dvh,360px);margin:6px auto 0;order:0}
+  .has .disc::before{content:"";position:absolute;z-index:-1;inset:-14px -60vw -10px;background:var(--f)}
+  .has .err{order:1;align-self:center}
+  .has .rings{order:2}.has .sliders{order:3}.has #shapes{order:4}.has #backs{order:5}.has #kinds{order:6}.has .apps{order:7}.has .note{order:8}.has .again{order:9}
+  .has .save{display:contents}
+  .has .go{order:10;position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:2;width:100%;flex:none;box-shadow:0 12px 0 12px var(--f)}
+  .has .legal{padding-top:30px}
+  .has fieldset,.has .sliders{width:100%}
+  .has .note,.has .again{align-self:center}
+  body.has{background:var(--f)}
+  .ringgrid canvas{width:min(17vw,78px);height:min(17vw,78px)}
+  .has .note{margin-bottom:-14px}
+}
+@media (max-width:400px){.app-row{grid-template-columns:56px auto;padding:10px 12px 10px 10px;gap:4px 10px}.app-row>canvas{width:56px!important;height:56px!important}.ringgrid{gap:12px 2px}.ringgrid span{padding:3px 6px;font-size:12px}.segin label{font-size:14px}.top nav{gap:14px}}
+@media (max-width:350px){.app-row .msg p{display:none}.app{padding-inline:14px}.sliders{column-gap:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">PFP</a>
+  <nav aria-label="WICK">
+    <a href="https://wick.pics">wick.pics</a>
+    <a class="buy" href="https://swap.wick.pics" target="_blank" rel="noopener">Buy $WICK</a>
+  </nav>
+</header>
+
+<main class="app" id="app">
+  <section class="stage" id="stage" aria-label="Your picture">
+    <div class="disc" id="disc">
+      <canvas id="view" width="800" height="800"></canvas>
+      <div class="hole" id="hole">
+        <button type="button" class="pick" id="pick">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span>Choose a picture</span>
+        </button>
+        <p class="holehint">or drop one, or paste it</p>
+        <button type="button" class="link" id="sample">Try it with one of ours</button>
+      </div>
+      <button type="button" class="play" id="play" aria-pressed="false" title="Freeze the ring">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        <span class="vh" id="playText">Freeze the ring</span>
+      </button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="apps" id="apps" hidden>
+      <div class="app-row light">
+        <canvas data-px="72" aria-hidden="true"></canvas>
+        <div class="msg"><canvas data-px="40" aria-hidden="true"></canvas><p><b>You</b><span>gm</span></p></div>
+        <div class="msg small"><canvas data-px="24" aria-hidden="true"></canvas><p><b>You</b> <span>gm</span></p></div>
+      </div>
+      <div class="app-row dark">
+        <canvas data-px="72" aria-hidden="true"></canvas>
+        <div class="msg"><canvas data-px="40" aria-hidden="true"></canvas><p><b>You</b><span>gm</span></p></div>
+        <div class="msg small"><canvas data-px="24" aria-hidden="true"></canvas><p><b>You</b> <span>gm</span></p></div>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="side" aria-label="Ring controls">
+    <div class="intro">
+      <h1>Put a ring on it.</h1>
+      <p>Add your community's ring to your profile picture. It never leaves your device: this page is blocked from sending anything out.</p>
+    </div>
+
+    <fieldset class="rings" id="rings">
+      <legend class="vh">Ring</legend>
+      <div class="ringgrid">
+        <label><input type="radio" name="ring" value="wick"><canvas data-ring="wick" width="78" height="78" aria-hidden="true"></canvas><span>Green Wick</span></label>
+        <label><input type="radio" name="ring" value="warlord"><canvas data-ring="warlord" width="78" height="78" aria-hidden="true"></canvas><span>WARTIME</span></label>
+        <label><input type="radio" name="ring" value="fire"><canvas data-ring="fire" width="78" height="78" aria-hidden="true"></canvas><span>Fire</span></label>
+        <label><input type="radio" name="ring" value="ice"><canvas data-ring="ice" width="78" height="78" aria-hidden="true"></canvas><span>Ice</span></label>
+        <label><input type="radio" name="ring" value="tang"><canvas data-ring="tang" width="78" height="78" aria-hidden="true"></canvas><span>Tang Gang</span></label>
+        <label><input type="radio" name="ring" value="pulse"><canvas data-ring="pulse" width="78" height="78" aria-hidden="true"></canvas><span>PulseChain</span></label>
+        <label><input type="radio" name="ring" value="hex"><canvas data-ring="hex" width="78" height="78" aria-hidden="true"></canvas><span>HEX</span></label>
+        <label><input type="radio" name="ring" value="gold"><canvas data-ring="gold" width="78" height="78" aria-hidden="true"></canvas><span>Crumpets</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="seg" id="shapes">
+      <legend>Shape</legend>
+      <div class="segin">
+        <label><input type="radio" name="shape" value="circle" checked><span>Circle</span></label>
+        <label><input type="radio" name="shape" value="hexagon"><span>Hexagon</span></label>
+        <label><input type="radio" name="shape" value="square"><span>Square</span></label>
+      </div>
+    </fieldset>
+
+    <div class="sliders">
+      <label for="thick">Thickness</label><input type="range" id="thick" min="4" max="20" step="0.5" value="11"><output for="thick" id="thickOut">11%</output>
+      <label for="turn">Turn</label><input type="range" id="turn" min="0" max="360" step="1" value="0"><output for="turn" id="turnOut">0°</output>
+      <label for="zoom">Zoom</label><input type="range" id="zoom" min="50" max="400" step="1" value="100" disabled><output for="zoom" id="zoomOut">100%</output>
+    </div>
+
+    <fieldset class="seg" id="backs" hidden>
+      <legend>Behind the picture</legend>
+      <div class="segin">
+        <label><input type="radio" name="back" value="match" checked><span>Match it</span></label>
+        <label><input type="radio" name="back" value="ring"><span>Ring colour</span></label>
+        <label><input type="radio" name="back" value="white"><span>White</span></label>
+        <label><input type="radio" name="back" value="black"><span>Black</span></label>
+      </div>
+    </fieldset>
+
+    <div class="save" id="save">
+      <fieldset class="seg" id="kinds" hidden>
+        <legend>Save as</legend>
+        <div class="segin">
+          <label><input type="radio" name="kind" value="png" checked><span>PNG</span></label>
+          <label><input type="radio" name="kind" value="jpg"><span>JPG</span></label>
+          <label id="mp4opt" hidden><input type="radio" name="kind" value="mp4"><span>Video</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="go" id="go"><i id="goBar"></i><span id="goText">Choose a picture</span></button>
+      <p class="note" id="note" aria-live="polite">Free. Saves at 1024 × 1024.</p>
+      <p class="again" id="again" hidden><button type="button" class="link" id="swap">Change picture</button><button type="button" class="link" id="reset">Reset sliders</button></p>
+    </div>
+  </section>
+</main>
+<input type="file" id="file" accept="image/*,.heic,.heif" hidden>
+<footer class="legal" id="wk-legal">Information only, not financial advice. Anything here can be wrong — verify on-chain before acting. Use at your own risk.</footer>
+<script>'use strict';
+(() => {
+/* ---------- the ring ----------
+   Every ring is drawn per pixel by one shader, at whatever size is asked for. The preview, the
+   small previews, the tray and the saved file all come from this same code. */
+const FRAG = `
+precision highp float;
+uniform float uMat, uMatB, uWipe, uShape, uT, uRot, uPh, uPx;
+uniform sampler2D uCamo;
+const float PI = 3.14159265, TAU = 6.2831853;
+
+float h1(float n){ return fract(sin(n*127.1+311.7)*43758.5453); }
+float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+vec2  h22(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yzx+33.33); return fract((q.xx+q.yz)*q.zy); }
+float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ float a=.5,r=0.; for(int i=0;i<5;i++){ r+=a*ns(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.3; a*=.5; } return r; }
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+
+/* Distance to the outer edge: negative inside. Same three outlines as the 2D paths in app.js. */
+float sd(vec2 p){
+  if(uShape<.5) return length(p)-1.;
+  if(uShape<1.5){ const float R=.10; const vec3 k=vec3(-.8660254,.5,.5773503); float r=.8660254-R; p=abs(p);
+    p-=2.*min(dot(k.xy,p),0.)*k.xy; p-=vec2(clamp(p.x,-k.z*r,k.z*r),r); return length(p)*sign(p.y)-R; }
+  const float Q=.16; vec2 q=abs(p)-(1.-Q); return length(max(q,0.))+min(max(q.x,q.y),0.)-Q;
+}
+/* How far round the outline a point is, 0 to 1, even along straight sides as well as curves. */
+float along(vec2 p){
+  float a=atan(p.y,p.x);
+  if(uShape<.5) return fract(a/TAU);
+  float n=uShape<1.5?6.:4., off=uShape<1.5?PI/6.:0., sec=TAU/n, b=a-off+sec*.5, k=floor(b/sec), u=b-k*sec-sec*.5;
+  return fract((k+.5+.5*tan(u)/tan(sec*.5))/n);
+}
+vec3 voro(vec2 p, out vec2 id){ vec2 i=floor(p),f=fract(p); float a=9.,b=9.; id=vec2(0);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y),o=h22(i+g),r=g+o-f; float d=dot(r,r);
+    if(d<a){b=a;a=d;id=i+g;}else if(d<b)b=d; } return vec3(sqrt(a),sqrt(b),sqrt(b)-sqrt(a)); }
+vec3 light(){ return normalize(vec3(-.55,-.75,.62)); }
+float spec(vec3 n,float k){ vec3 h=normalize(light()+vec3(0,0,1)); return pow(max(dot(n,h),0.),k); }
+float gap(float a,float b){ float d=abs(fract(a-b+.5)-.5); return d; }
+
+/* p: position turned with the ring. s: 0-1 along the ring. v: 0 inner edge, 1 outer edge, below 0 over the picture.
+   n: outward direction on screen. m: the same, turned with the ring. w: ring width. Returns colour and cover. */
+vec4 wick(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  float per=(uShape<.5?TAU:uShape<1.5?6.:8.)*(1.-w*.5), N=max(8.,floor(per/(w*.60)));
+  float x=clamp(v*2.-1.,-1.,1.), q=s*N+x*.62+.10*sin(x*3.), id=mod(floor(q),N), c=fract(q)*2.-1.;
+  vec2 t=vec2(-n.y,n.x); float z=sqrt(max(0.,1.-x*x*.92))*(.45+.55*sqrt(max(0.,1.-c*c)));
+  vec3 nn=normalize(vec3(n*x*.85+t*c*.62,z*.95+.12));
+  float fib=.5+.5*sin((c*2.6+x*1.1)*9.+ns(vec2(q*3.,x*4.))*5.); fib=mix(fib,ns(vec2(c*9.+id*3.,x*2.5+id)),.45);
+  float k=h1(id+3.); vec3 col=mix(vec3(.015,.27,.07),vec3(.03,.60,.17),k); col=mix(col,vec3(.13,.78,.32),step(.66,h1(id+9.)));
+  float lam=max(dot(nn,light()),0.); col*=(.26+1.05*lam)*(.70+.42*fib); col+=vec3(.55,1.,.62)*spec(nn,18.)*.30;
+  col*=smoothstep(1.,.80,abs(c))*.72+.28;
+  float at=fract(.86+uPh), ds=(fract(at-s+.5)-.5)*per, dx=(v-.5)*w, r2=ds*ds+dx*dx, rr=sqrt(r2);
+  float burn=smoothstep(0.,.02,ds)*exp(-ds*1.9); col=mix(col,col*.35+vec3(.45,1.,.22)*(.35+.65*fib)*.95,burn*.85);
+  float core=exp(-r2/(w*w*.045)), halo=exp(-rr/(w*.55)); 
+  vec3 hot=vec3(.55,1.,.30)*halo*1.5+vec3(1.,1.,.82)*core*2.2;
+  float sp=0.; for(int i=0;i<9;i++){ float fi=float(i),a=h1(fi+1.)*TAU,ph=fract(uPh*3.+h1(fi+20.)),l=w*(.35+1.5*h1(fi+40.))*ph;
+    vec2 o=vec2(ds+cos(a)*l,dx+sin(a)*l); sp+=(1.-ph)*exp(-dot(o,o)/(w*w*.0030)); }
+  hot+=vec3(.9,1.,.55)*sp*1.6;
+  if(v>=0.) return vec4(col+hot,1.);
+  float a=clamp(max(max(hot.r,hot.g),hot.b),0.,1.); return vec4(hot/max(a,.001),a);
+}
+vec4 camo(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  if(v<0.) return vec4(0);
+  vec3 col=texture2D(uCamo,p/2.9+.5).rgb; col*=1.12;
+  float x=v*2.-1.; vec2 g=p*(3.4/w)*4.; float we=sin(g.x*TAU*.5)*sin(g.y*TAU*.5);
+  float edge=smoothstep(.0,.07,v)*smoothstep(1.,.93,v);
+  vec3 nn=normalize(vec3(n*pow(abs(x),3.)*sign(x)*1.1,.9)); col*=.45+.80*max(dot(nn,light()),0.);
+  col*=1.+.10*we+.07*(ns(g*2.7)-.5); col*=.55+.45*edge;
+  float per=(uShape<.5?TAU:uShape<1.5?6.:8.)*(1.-w*.5), N=max(12.,floor(per/(w*.34)));
+  for(int i=0;i<2;i++){ float vv=i==0?.155:.845, c=fract(s*N+float(i)*.5), dv=(v-vv)*w, dc=max(abs(c-.5)-.27,0.)*per/N, e=length(vec2(dv,dc)), r=w*.026;
+    float sh=smoothstep(r*2.4,r*.6,length(vec2(dv-r*.5,dc))); col*=1.-.45*sh;
+    col=mix(col,vec3(.80,.73,.50)*(.72+.45*clamp(1.-dv/r,0.,1.)),smoothstep(r*1.15,r*.75,e)); }
+  return vec4(col,1.);
+}
+float flame(vec2 p,float k,float t){ vec2 q=p*k; q.y+=t; q+=.55*vec2(ns(q*1.3+3.),ns(q*1.3+9.)); return fbm(q); }
+vec4 fire(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  float k=1.15/w, sp=3.2, a=flame(p,k,uPh*sp), b=flame(p+vec2(31.7,0.),k,(uPh-1.)*sp);
+  float f=mix(a,b,smoothstep(0.,1.,uPh)); float cr=uPh*(1.-uPh)*4.; f=(f-.48)*(1.+.42*cr)+.48;
+  float reach=.42+1.15*pow(max(m.y,0.),1.3);
+  float base=v>=0.?mix(.74,.52,smoothstep(.35,1.,v)):.74-.92*(-v)/reach;
+  float hh=base+(f-.48)*2.1; hh=clamp(hh,0.,1.35);
+  vec3 col=vec3(1.25*smoothstep(.0,.55,hh),1.05*smoothstep(.36,1.05,hh),.85*smoothstep(.86,1.35,hh));
+  col+=vec3(.16,.012,.0);
+  if(v>=0.) return vec4(col,1.);
+  float al=smoothstep(.22,.62,hh)*smoothstep(-2.0,-1.0,v); return vec4(col,al);
+}
+vec4 ice(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  vec2 id,id2; vec3 a=voro(p*(1.55/w)+4.,id), b=voro(p*(3.6/w)+17.,id2);
+  vec2 r=h22(id)*2.-1., r2=h22(id2)*2.-1.; float x=clamp(v*2.-1.,-1.,1.);
+  vec3 nn=normalize(vec3(n*x*.75+r*.60+r2*.24,.78)); float l=max(dot(nn,light()),0.);
+  float dp=ns(p*(1.1/w)+8.); vec3 col=mix(vec3(.015,.20,.62),vec3(.06,.62,.98),clamp(l*1.15,0.,1.)); col=mix(col,vec3(.62,.95,1.),smoothstep(.62,1.,l)*.85);
+  col=mix(col,col*.55,smoothstep(.55,.9,dp)*.5);
+  col+=vec3(.80,.97,1.)*smoothstep(.075,.0,a.z)*.62+vec3(.7,.95,1.)*smoothstep(.05,.0,b.z)*.16;
+  float tw=.5+.5*sin(TAU*(uPh*2.+h2(id2))); col+=vec3(1.)*pow(l,14.)*(.35+1.2*tw);
+  col+=vec3(.75,.96,1.)*(smoothstep(.10,.0,v)+smoothstep(.93,1.,v))*.42;
+  if(v>=0.) return vec4(col,1.);
+  float u=-v; vec2 id3; vec3 c=voro(p*(2.7/w)+vec2(ns(p*6./w),ns(p*6./w+5.))*.7,id3); float g=fbm(p*(2.0/w)+2.);
+  float reach=.35+1.25*smoothstep(.30,.72,g); float fr=smoothstep(reach,0.,u);
+  float al=fr*fr*(.30+.85*smoothstep(.16,.0,c.z)); return vec4(mix(vec3(.55,.88,1.),vec3(1.),smoothstep(.2,.0,c.z)),clamp(al,0.,.94));
+}
+vec4 tang(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  float x=clamp((v-.13)/.87,0.,1.)*2.-1.; vec2 id; vec2 g=p*(5.2/w); vec3 a=voro(g,id);
+  vec2 o=h22(id)+id-g; float pit=smoothstep(.42,.05,a.x);
+  vec3 nn=normalize(vec3(n*x*.92-o*pit*1.0,sqrt(max(0.,1.-x*x*.88))+.10)); float l=max(dot(nn,light()),0.);
+  float big=fbm(p*(.7/w)+3.);
+  vec3 col=mix(vec3(.93,.27,.0),vec3(1.,.55,.03),clamp(l*.95+big*.45-.22,0.,1.)); col*=.46+.72*l; col*=1.-.20*pit;
+  col+=vec3(1.,.88,.62)*(spec(nn,26.)*.75+spec(normalize(vec3(n*x*.92,sqrt(max(0.,1.-x*x*.88))+.1)),7.)*.16);
+  float pith=smoothstep(.155,.115,v); vec3 pc=vec3(1.,.90,.70)*(.82+.22*ns(p*(16./w))); pc*=.80+.25*smoothstep(0.,.10,v); col=mix(col,pc,pith);
+  /* one leaf, resting on the peel */
+  float per=(uShape<.5?TAU:uShape<1.5?6.:8.)*(1.-w*.5); float L=w*1.25;
+  for(int i=0;i<2;i++){ float c0=i==0?.873:.858, dir=i==0?1.:-1.; float u=(fract(s-c0+.5)-.5)*per*dir, y=(v-.52)*w*dir, U=u/L;
+    float len=i==0?1.:.72; U/=len; float bend=y-.10*w*sin(U*3.)-(i==0?-.05:.10)*w; float hw=w*.36*len*pow(max(0.,sin(clamp(U,0.,1.)*PI)),.8)*(1.-.35*U);
+    float in_=(U>0.&&U<1.)?smoothstep(.0,.03*w,hw-abs(bend)):0.; float shd=(U>-.05&&U<1.08)?smoothstep(.16*w,-.02*w,abs(bend-.05*w)-hw):0.;
+    col*=1.-.42*shd*(1.-in_); float side=sign(bend); float vein=smoothstep(.030*w,.0,abs(bend))+.45*smoothstep(.12,.0,abs(fract(U*7.-abs(bend)/w*2.4)-.5));
+    vec3 lc=mix(vec3(.05,.36,.08),vec3(.22,.66,.16),.5+.38*side*dir); lc+=vec3(.25,.42,.14)*vein*.55; lc+=.18*smoothstep(.5,0.,abs(U-.4)); col=mix(col,lc,in_); }
+  if(v<0.) return vec4(0); return vec4(col,1.);
+}
+float beat(float u){ return .10*exp(-pow((u-.26)/.045,2.))-.20*exp(-pow((u-.415)/.016,2.))+.98*exp(-pow((u-.455)/.021,2.))-.46*exp(-pow((u-.50)/.020,2.))+.20*exp(-pow((u-.70)/.060,2.)); }
+vec4 pulse(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  float per=(uShape<.5?TAU:uShape<1.5?6.:8.)*(1.-w*.5), B=max(4.,floor(per/(w*3.1)+.5)), u=fract(s*B), x=v*2.-1.;
+  float k=.5-.5*cos(TAU*(s+.62)); vec3 c1=vec3(0.,.80,1.), c2=vec3(.10,.22,1.), c3=vec3(.52,.08,.98), c4=vec3(1.,.05,.66);
+  vec3 g=k<.33?mix(c1,c2,k/.33):k<.66?mix(c2,c3,(k-.33)/.33):mix(c3,c4,(k-.66)/.34);
+  float xx=clamp(x,-1.,1.); vec3 nn=normalize(vec3(n*xx*.95,sqrt(max(0.,1.-xx*xx*.96))+.05)); float l=max(dot(nn,light()),0.);
+  vec3 col=g*(.10+.46*l*l+.55*pow(abs(xx),5.)); 
+  float e=1.6/ (per/B/w), f=beat(u)*1.25-.12, df=(beat(u+.004)-beat(u-.004))/.008*1.25*w*.5/(per/B);
+  float dd=abs(x-f)*.5*w/sqrt(1.+df*df); float head=fract(uPh*1.-s), tr=exp(-head*2.6)*.95+.16+.10*smoothstep(.0,1.,k);
+  float line=smoothstep(w*.040,w*.018,dd), gl=exp(-dd/(w*.075));
+  col+=(g*1.5+.12)*gl*tr*1.35+vec3(.92,.98,1.)*line*clamp(tr*1.35,.42,1.); 
+  float hd=gap(uPh,s)*per; col+=mix(g,vec3(1.),.6)*exp(-(hd*hd+dd*dd)/(w*w*.030))*1.3;
+  col+=vec3(.85,.92,1.)*(smoothstep(.055,.0,abs(x-.62-.02*sin(s*TAU)))*.30*max(dot(n,light().xy),0.)+spec(nn,30.)*.40);
+  if(v<0.){ float a=exp(v*3.6)*.55*(.45+.55*tr); return vec4(g*1.15,a*step(-1.6,v)); }
+  return vec4(col,1.);
+}
+vec3 hexRamp(float k){ vec3 a=vec3(1.,.0,.86),b=vec3(1.,.02,.24),c=vec3(1.,.42,.0),d=vec3(1.,.84,.04); return k<.33?mix(a,b,k/.33):k<.66?mix(b,c,(k-.33)/.33):mix(c,d,(k-.66)/.34); }
+vec4 hexx(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  vec2 g=p*(2.55/w), r=vec2(1.,1.7320508), h=r*.5, a=mod(g,r)-h, b=mod(g-h,r)-h, q=dot(a,a)<dot(b,b)?a:b, id=g-q; vec2 aq=abs(q);
+  float d=.5-max(dot(aq,vec2(.5,.8660254)),aq.x); vec2 cell=id*(w/2.55); float cs=fract(atan(cell.y,cell.x)/TAU+.12);
+  float k=abs(cs*2.-1.); vec3 col=hexRamp(k); float rn=h2(floor(id*4.+.5)); 
+  vec2 bn=aq.x>dot(aq,vec2(.5,.8660254))?vec2(sign(q.x),0.):vec2(.5,.8660254)*sign(q); float bev=smoothstep(.17,.13,d);
+  mat2 back=rot(-uRot); vec3 nn=normalize(vec3((back*bn)*bev*.95+(h22(id)*2.-1.)*.16,1.)); float l=max(dot(nn,light()),0.);
+  float wave=pow(.5+.5*cos(TAU*(cs*2.-uPh*2.+rn*.18)),6.);
+  col*=.34+.98*l*(.80+.36*rn); col+=(col*.55+.10)*wave*.75; col+=vec3(1.,.93,.86)*spec(nn,24.)*.55*bev+vec3(1.)*spec(nn,6.)*.06;
+  float x=clamp(v,0.,1.)*2.-1.; col*=1.-.30*pow(abs(x),4.)*step(0.,v); col*=smoothstep(.012,.050,d)*.90+.10;
+  if(v>=0.) return vec4(col,1.);
+  /* loose tiles break up over the picture */
+  float vc=(-( sd(rot(-uRot)*cell) )); vc=1.-vc/w; float keep=step(h2(floor(id*4.+.5)+9.),.62*smoothstep(-1.15,-.02,vc))*step(-1.2,vc);
+  float al=keep*smoothstep(.02,.06,d); return vec4(col,al);
+}
+vec3 goldRamp(float k){ vec3 a=vec3(.42,.235,.05),b=vec3(.72,.47,.06),c=vec3(.93,.70,.19),d=vec3(1.,.88,.52),e=vec3(1.,.97,.84);
+  return k<.25?mix(a,b,k*4.):k<.5?mix(b,c,k*4.-1.):k<.75?mix(c,d,k*4.-2.):mix(d,e,k*4.-3.); }
+vec4 gold(vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  if(v<0.) return vec4(0);
+  float per=(uShape<.5?TAU:uShape<1.5?6.:8.)*(1.-w*.5); float an=atan(m.y,m.x); float sway=.22*sin(TAU*uPh);
+  float br=ns(vec2(v*46.,3.))*.5+ns(vec2(v*120.,8.))*.5;
+  float x=clamp((v-.24)/.52,0.,1.)*2.-1.; float env=.5+.5*cos(2.*(an+PI*.5)+x*.85+sway); env=pow(env,1.35);
+  float k=.17+.74*env+.10*(br-.5); k+=.20*pow(.5+.5*cos(6.*an+x*2.2-sway*3.),5.)*(1.-env);
+  float rim=1.;
+  if(v>.76){ float N=floor(per/(w*.115)); float c=fract(s*N)*2.-1.; float y=(v-.88)/.12; k=k*.50+.36*sqrt(max(0.,1.-c*c))+.22*max(0.,-c)-.10; k-=.18*y*y; rim=smoothstep(.76,.785,v); }
+  else if(v<.24){ float N=floor(per/(w*.215)); float c=(fract(s*N)-.5)*per/N, y=(v-.125)*w; vec2 t=vec2(-n.y,n.x); vec2 q=(n*y+t*c)/(w*.098); float r=length(q);
+    float z=sqrt(max(0.,1.-r*r)); float l=max(dot(normalize(vec3(q,z+.05)),light()),0.); k=mix(.10+.18*env,.20+.80*l+.35*pow(l,12.),smoothstep(1.,.86,r)); rim=1.-smoothstep(.215,.24,v)*.5; }
+  else { k+=.16*smoothstep(.86,1.,abs(x))*sign(-dot(n,light().xy)*x+.2); }
+  vec3 col=goldRamp(clamp(k,0.,1.))*(.62+.38*rim);
+  float gl=gap(s,fract(uPh*1.+.62))*per; col+=vec3(1.,.95,.78)*exp(-pow((gl+(v-.5)*w*.8)/(w*.42),2.))*.42;
+  return vec4(col,1.);
+}
+vec4 pick(float k,vec2 p,float s,float v,vec2 n,vec2 m,float w){
+  if(k<.5) return wick(p,s,v,n,m,w); if(k<1.5) return camo(p,s,v,n,m,w); if(k<2.5) return fire(p,s,v,n,m,w); if(k<3.5) return ice(p,s,v,n,m,w);
+  if(k<4.5) return tang(p,s,v,n,m,w); if(k<5.5) return pulse(p,s,v,n,m,w); if(k<6.5) return hexx(p,s,v,n,m,w); return gold(p,s,v,n,m,w);
+}
+void main(){
+  vec2 q=gl_FragCoord.xy/uPx*2.-1.; q.y=-q.y; float w=2.*uT, d=sd(q), aa=2./uPx;
+  float v=1.+d/w; if(d>aa||v<-2.4){ gl_FragColor=vec4(0); return; }
+  vec2 e=vec2(.004,0.), n=vec2(sd(q+e.xy)-sd(q-e.xy),sd(q+e.yx)-sd(q-e.yx)); n/=max(length(n),1e-5);
+  mat2 R=rot(uRot); vec2 p=R*q, m=R*n; float s=fract(along(q)-uRot/TAU);
+  float cw=fract(atan(q.x,-q.y)/TAU); bool useB=cw<uWipe; float which=useB?uMatB:uMat;
+  vec4 c=pick(which,p,s,min(v,1.),n,m,w);
+  if(v<0.&&v>-aa/w){ vec4 o=pick(which,p,s,0.,n,m,w); float k=1.+v*w/aa; c=mix(vec4(c.rgb*c.a,c.a),vec4(o.rgb,1.),k); c.rgb/=max(c.a,.001); }
+  c.rgb=clamp(c.rgb,0.,1.);
+  if(uWipe>0.&&uWipe<1.){ float g=min(abs(cw-uWipe),1.-abs(cw-uWipe))*TAU; float b=exp(-g*g/.004)*(v>=0.?1.:exp(v*3.)); c.rgb=mix(c.rgb,vec3(1.),b); c.a=max(c.a,b); }
+  /* the ring sits above the picture, so it throws a soft shadow on it */
+  if(v<0.){ float u=-v*w; float sh=(.62*exp(-u/.022)+.22*exp(-u/.075))*(.45+.55*max(dot(n,normalize(vec2(-.55,-.75))),0.)); 
+    float a=c.a+sh*(1.-c.a); c.rgb=c.rgb*c.a/max(a,.001); c.a=a; }
+  c.a*=1.-smoothstep(-aa,0.,d);
+  gl_FragColor=vec4(c.rgb*c.a,c.a);
+}`;
+
+const TAU = Math.PI * 2;
+const MATS = ['wick', 'warlord', 'fire', 'ice', 'tang', 'pulse', 'hex', 'gold'];
+const SHAPES = ['circle', 'hexagon', 'square'];
+
+/* The WARTIME pattern keeps its look: the same seeded blobs, colours and slight blur as before.
+   Painted once per thickness and shape, then the shader wraps it round the ring as cloth. */
+function paintCamo(T, shape) {
+  const S = 1024, k = S / 2.9, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), oc = document.createElement('canvas'); oc.width = oc.height = S;
+  const o = oc.getContext('2d'); o.fillStyle = '#4b5320'; o.fillRect(0, 0, S, S);
+  const P = ['#2f3517', '#3e2a1d', '#8b7a52', '#1f2410', '#5b6a3a'];
+  const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const w = 2 * T, inner = (shape === 'hexagon' ? .866 : 1) - w, outer = shape === 'square' ? 1.38 : 1;
+  const unit = Math.max(w * .42, .04), band = outer - inner;
+  const N = Math.min(420, Math.max(24, Math.round(Math.PI * (outer * outer - inner * inner) / (unit * unit * 2.4))));
+  const list = [];
+  for (let i = 0; i < N; i++) {
+    const s = i * 17, size = unit * (.4 + 2.4 * Math.pow(rnd(s), 3) + rnd(s + 1) * .5);
+    list.push({ s, size, a: rnd(s + 2) * TAU, r: inner - size * .25 + rnd(s + 3) * (band + size * .5) });
+  }
+  list.sort((a, b) => b.size - a.size);
+  for (const { s, size, a, r } of list) {
+    const cx = Math.cos(a) * r, cy = Math.sin(a) * r;
+    const t = rnd(s + 5) < .6 ? a + Math.PI / 2 + (rnd(s + 6) - .5) * 1.1 : rnd(s + 6) * TAU;
+    const asp = 1.05 + rnd(s + 7) * .45, ct = Math.cos(t), st = Math.sin(t), K = 7 + Math.floor(rnd(s + 8) * 4), raw = [], pts = [];
+    for (let j = 0; j < K; j++) raw.push(size * (.6 + rnd(s + 9 + j) * .55));
+    for (let j = 0; j < K; j++) {
+      const b = j / K * TAU, q = (raw[(j + K - 1) % K] + 2 * raw[j] + raw[(j + 1) % K]) / 4;
+      const lx = Math.cos(b) * q * asp, ly = Math.sin(b) * q / asp;
+      pts.push([S / 2 + k * (cx + lx * ct - ly * st), S / 2 + k * (cy + lx * st + ly * ct)]);
+    }
+    o.beginPath(); o.moveTo((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+    for (let j = 1; j <= K; j++) { const p = pts[j % K], q = pts[(j + 1) % K]; o.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); }
+    o.closePath(); o.fillStyle = P[Math.floor(rnd(s + 4) * P.length)]; o.fill();
+  }
+  g.filter = 'blur(2.4px)'; g.drawImage(oc, 0, 0);
+  return c;
+}
+
+/* Flat colours for the rare browser with no WebGL: the page still works, the ring is just simpler. */
+const FLAT = {
+  wick: ['#0a5c1a', '#10b840', '#1a4d2e', '#22c55e', '#15803d'], warlord: ['#4b5320', '#2f3517', '#8b7a52', '#3e2a1d', '#5b6a3a'],
+  fire: ['#ff8800', '#ff0000', '#ffcc00', '#ff4400'], ice: ['#00aaff', '#0088ff', '#8ff4ff', '#44aaff'],
+  tang: ['#ff6b00', '#ff8c00', '#ffa500', '#ff4500'], pulse: ['#00a8ff', '#0055ff', '#5500ff', '#c026ff'],
+  hex: ['#ff00ff', '#ff0033', '#ff6600', '#ffcc00'], gold: ['#fff5d0', '#e8b234', '#8a5a12', '#e8b234', '#fff5d0', '#e8b234', '#8a5a12', '#e8b234'],
+};
+
+const Ring = (() => {
+  const cv = document.createElement('canvas');
+  let gl = null, U = {}, camoKey = '';
+  function init() {
+    try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false }); } catch (e) { gl = null; }
+    if (!gl) return;
+    const mk = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    try {
+      const pr = gl.createProgram();
+      gl.attachShader(pr, mk(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+      gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      for (const u of ['uMat', 'uMatB', 'uWipe', 'uShape', 'uT', 'uRot', 'uPh', 'uPx']) U[u] = gl.getUniformLocation(pr, u);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([75, 83, 32, 255]));
+      camoKey = '';
+    } catch (e) { console.warn('ring shader unavailable, using flat colours', e.message); gl = null; }
+  }
+  init();
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; });
+  cv.addEventListener('webglcontextrestored', () => { init(); cv.dispatchEvent(new Event('back')); });
+
+  /* Draw one ring, px by px. Returns a canvas to copy from straight away, or null with no WebGL. */
+  function draw(px, o) {
+    if (!gl || gl.isContextLost()) return null;
+    if (cv.width !== px) { cv.width = cv.height = px; }
+    const from = o.from && o.wipe < 1 ? o.from : o.ring;
+    gl.viewport(0, 0, px, px);
+    if (o.ring === 'warlord' || from === 'warlord') {
+      const key = o.shape + o.thick.toFixed(4);
+      if (key !== camoKey) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paintCamo(o.thick, o.shape)); camoKey = key; }
+    }
+    gl.uniform1f(U.uMat, MATS.indexOf(from)); gl.uniform1f(U.uMatB, MATS.indexOf(o.ring));
+    gl.uniform1f(U.uWipe, from === o.ring ? 0 : o.wipe); gl.uniform1f(U.uShape, SHAPES.indexOf(o.shape));
+    gl.uniform1f(U.uT, o.thick); gl.uniform1f(U.uRot, o.turn * Math.PI / 180); gl.uniform1f(U.uPh, o.phase); gl.uniform1f(U.uPx, px);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return cv;
+  }
+  return { draw, canvas: cv, get ok() { return !!gl && !gl.isContextLost(); } };
+})();
+const $ = id => document.getElementById(id);
+const SIZE = 1024, LOOP = 6000, VIDEO = 720;
+const NAMES = { wick: 'Green Wick', warlord: 'WARTIME', fire: 'Fire', ice: 'Ice', tang: 'Tang Gang', pulse: 'PulseChain', hex: 'HEX', gold: 'Golden Crumpets' };
+const FIELD = { wick: '#b9f2bd', warlord: '#d3c394', fire: '#43080a', ice: '#062a63', tang: '#ffd84a', pulse: '#1b0f4d', hex: '#35002c', gold: '#4a0d22' };
+const BACK = { wick: '#0a5c1a', warlord: '#2f3517', fire: '#7a1204', ice: '#0b4fb0', tang: '#ff8c00', pulse: '#3a14c8', hex: '#d1004f', gold: '#b07710' };
+const ALIAS = { camo: 'warlord', wartime: 'warlord', pulsechain: 'pulse', crumpets: 'gold', tanggang: 'tang' };
+
+const st = { ring: 'wick', shape: 'circle', thick: 11, turn: 0, zoom: 100, x: 0, y: 0, back: 'match', kind: 'png' };
+let pic = null;            // { cv, w, h, alpha, edge, sample }
+let phase = .12, playing = true, wipeFrom = null, wipe = 1, busy = false, video = null, dirty = true;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const view = $('view'), vx = view.getContext('2d'), app = $('app');
+
+/* /tang, /gold and the rest open on that ring. ?style=tang works too. */
+{
+  const q = new URLSearchParams(location.search).get('style') || location.pathname.replace(/\/+$/, '').split('/').pop();
+  let k = String(q || '').toLowerCase(); k = Object.hasOwn(ALIAS, k) ? ALIAS[k] : k;
+  if (Object.hasOwn(NAMES, k)) st.ring = k;
+}
+
+/* ---------- geometry ----------
+   Everything is a fraction of the output width, so the preview, the small previews and the saved
+   file cannot disagree. The hole is the ring's opening; at 100% zoom the picture just covers it. */
+function hole(s = st) {
+  const t = s.thick / 100;
+  if (s.shape === 'hexagon') { const ap = .8660254 / 2 - t; return { w: 2 * ap / .8660254, h: 2 * ap }; }
+  return { w: 1 - 2 * t, h: 1 - 2 * t };
+}
+function box(z = st.zoom) {
+  const o = hole(), k = Math.max(o.w / pic.w, o.h / pic.h) * z / 100;
+  return { w: pic.w * k, h: pic.h * k };
+}
+/* The picture can slide until its edge meets the edge of the hole, never past it. */
+function clampPan() {
+  if (!pic) return;
+  const o = hole(), b = box(), mx = Math.abs(b.w - o.w) / 2, my = Math.abs(b.h - o.h) / 2;
+  st.x = Math.max(-mx, Math.min(mx, st.x)); st.y = Math.max(-my, Math.min(my, st.y));
+}
+function zoomTo(z, ux = 0, uy = 0) {
+  z = Math.max(50, Math.min(400, z)); const k = z / st.zoom;
+  st.x = ux - (ux - st.x) * k; st.y = uy - (uy - st.y) * k; st.zoom = z; clampPan(); sync();
+}
+function outline(g, sz, inset) {
+  const c = sz / 2; g.beginPath();
+  if (st.shape === 'hexagon') {
+    const r = c - inset / .8660254;
+    for (let i = 0; i < 6; i++) g.lineTo(c + r * Math.cos(Math.PI / 3 * i), c + r * Math.sin(Math.PI / 3 * i));
+    g.closePath();
+  } else if (st.shape === 'square') g.roundRect(inset, inset, sz - 2 * inset, sz - 2 * inset, Math.max(0, sz * .08 - inset));
+  else g.arc(c, c, c - inset, 0, TAU);
+}
+function backColour() {
+  return { white: '#fff', black: '#000', ring: BACK[st.ring], match: pic ? pic.edge : '#000' }[st.back];
+}
+
+/* One routine draws every size. */
+function compose(g, sz, solid) {
+  g.clearRect(0, 0, sz, sz);
+  if (solid) { g.fillStyle = BACK[st.ring]; g.fillRect(0, 0, sz, sz); }
+  const w = sz * st.thick / 100;
+  if (pic) {
+    g.save(); outline(g, sz, w * .5); g.clip();
+    g.fillStyle = backColour(); g.fillRect(0, 0, sz, sz);
+    const b = box(); g.imageSmoothingQuality = 'high';
+    g.drawImage(pic.cv, sz * (.5 + st.x - b.w / 2), sz * (.5 + st.y - b.h / 2), sz * b.w, sz * b.h);
+    g.restore();
+  }
+  const r = Ring.draw(sz, { ring: st.ring, from: wipeFrom, wipe, shape: st.shape, thick: st.thick / 100, turn: st.turn, phase });
+  if (r) { g.drawImage(r, 0, 0); return; }
+  const cols = FLAT[st.ring], cg = g.createConicGradient(st.turn * Math.PI / 180, sz / 2, sz / 2);
+  cols.concat(cols[0]).forEach((c, i) => cg.addColorStop(i / cols.length, c));
+  g.save(); outline(g, sz, w / 2); g.lineWidth = w; g.strokeStyle = cg; g.lineJoin = 'miter'; g.stroke(); g.restore();
+}
+
+/* ---------- the page keeps time ---------- */
+let last = 0, tick = 0, slow = 0, cap = 900, stageSeen = true;
+function viewPx() {
+  const css = view.getBoundingClientRect().width || 400;
+  return Math.max(240, Math.min(cap, Math.round(css * Math.min(devicePixelRatio || 1, 2))));
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden || busy) { last = now; return; }
+  const dt = now - last;
+  if (dt < 30) return;                          // about 30 frames a second is plenty
+  last = now;
+  const live = playing && stageSeen;
+  if (live) phase = (phase + Math.min(dt, 100) / LOOP) % 1;
+  if (wipe < 1) { wipe = Math.min(1, wipe + Math.min(dt, 60) / 620); if (wipe === 1) wipeFrom = null; }
+  if (!live && !dirty && wipe === 1) return;
+  /* a slow phone gets a smaller preview, never a smaller file */
+  if (live) { slow = dt > 70 ? slow + 1 : Math.max(0, slow - 1); if (slow > 14 && cap > 360) { cap = Math.round(cap * .7); slow = 0; } }
+  paint();
+}
+function paint() {
+  const px = viewPx(); if (view.width !== px) view.width = view.height = px;
+  compose(vx, px);
+  if (pic && (dirty || ++tick % 3 === 0)) paintApps();
+  if (dirty) { dirty = false; clearTimeout(judgeT); judgeT = setTimeout(judge, 160); }
+}
+const redraw = () => { dirty = true; };
+
+/* ---------- small previews: cut to a circle, the way most apps show a profile picture ---------- */
+const tiles = [...document.querySelectorAll('#apps canvas')];
+function paintApps() {
+  const d = Math.min(devicePixelRatio || 1, 2), mid = shrink(view, 288);
+  for (const t of tiles) {
+    const css = +t.dataset.px, px = Math.round(css * d);
+    if (t.width !== px) { t.width = t.height = px; t.style.width = t.style.height = css + 'px'; }
+    const g = t.getContext('2d'); g.clearRect(0, 0, px, px); g.save(); g.beginPath(); g.arc(px / 2, px / 2, px / 2, 0, TAU); g.clip();
+    g.imageSmoothingQuality = 'high'; g.drawImage(mid, 0, 0, px, px); g.restore();
+  }
+}
+const midCv = document.createElement('canvas');
+function shrink(src, to) {
+  if (src.width <= to) return src;
+  midCv.width = midCv.height = to; const g = midCv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, to, to); return midCv;
+}
+
+/* ---------- does it read? ----------
+   Measures the outer half of the ring that was really drawn, against a white app and a dark one. */
+let judgeT = 0;
+const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const lum = (r, g, b) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+function readRing() {
+  const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d', { willReadFrequently: true }); compose(g, n);
+  const d = g.getImageData(0, 0, n, n).data; let sum = 0, k = 0; const t = st.thick / 100;
+  for (let i = 0; i < 180; i++) for (const f of [.2, .4]) {
+    const a = i / 180 * TAU, r = .5 - t * f, x = Math.floor(n * (.5 + Math.cos(a) * r)), y = Math.floor(n * (.5 + Math.sin(a) * r)), p = (y * n + x) * 4;
+    if (d[p + 3] > 200) { sum += lum(d[p], d[p + 1], d[p + 2]); k++; }
+  }
+  const l = k ? sum / k : 0;
+  return { light: ratio(l, 1), dark: ratio(l, lum(14, 22, 33)), px40: 40 * t };
+}
+function judge() {
+  if (!pic) return;
+  const r = readRing(), px = r.px40.toFixed(1).replace('.0', '');
+  let s;
+  if (r.px40 < 2.4) s = `Only ${px} pixels wide in a chat list. Make it thicker so people can see it.`;
+  else if (r.dark < 1.6) s = 'This ring is dark, so it fades into dark apps.';
+  else if (r.light < 1.6) s = 'This ring is pale, so it fades into white apps.';
+  else s = `Shows up on light and dark. ${px} pixels wide in a chat list.`;
+  if (st.shape === 'square') s = 'Most apps cut pictures to a circle, so a square ring loses its corners.';
+  if (st.shape === 'hexagon') s += ' Most apps cut to a circle, which leaves gaps beside a hexagon.';
+  if ($('verdict').textContent !== s) $('verdict').textContent = s;
+}
+
+/* ---------- controls ---------- */
+const setOut = (id, v, t) => { $(id).value = v; $(id + 'Out').textContent = t; $(id).setAttribute('aria-valuetext', t); };
+function sync() {
+  document.documentElement.dataset.ring = st.ring;
+  document.querySelector('meta[name=theme-color]').content = FIELD[st.ring];
+  $('disc').dataset.shape = st.shape;
+  for (const [n, v] of [['ring', st.ring], ['shape', st.shape], ['back', st.back], ['kind', st.kind]]) for (const i of document.getElementsByName(n)) i.checked = i.value === v;
+  setOut('thick', st.thick, st.thick + '%'); setOut('turn', st.turn, Math.round(st.turn) + '°'); setOut('zoom', st.zoom, Math.round(st.zoom) + '%');
+  $('zoom').disabled = !pic;
+  document.body.classList.toggle('has', !!pic);
+  $('backs').hidden = !pic || (st.zoom >= 100 && !pic.alpha);
+  $('apps').hidden = $('kinds').hidden = $('again').hidden = !pic;
+  if (pic) { view.tabIndex = 0; view.setAttribute('role', 'application'); view.setAttribute('aria-label', 'Your picture in the ring. Arrow keys move it, plus and minus zoom.'); }
+  else { view.removeAttribute('tabindex'); view.setAttribute('role', 'img'); view.setAttribute('aria-label', NAMES[st.ring] + ' ring'); }
+  if (!busy) {
+    $('goText').textContent = !pic ? 'Choose a picture' : st.kind === 'mp4' ? (video ? 'Save video' : 'Make video') : 'Save ' + st.kind.toUpperCase();
+    $('note').textContent = st.kind === 'mp4' && pic ? (video ? `Ready: ${sizeOf(video)}, ${VIDEO} × ${VIDEO}.` : `A 6 second loop, ${VIDEO} × ${VIDEO}, for apps that take a moving profile picture.`)
+      : pic ? 'Free. Saves at 1024 × 1024, just as it looks when you press.' : 'Free. Saves at 1024 × 1024.';
+  }
+  redraw();
+}
+const change = fn => { if (busy) return sync(); fn(); video = null; clampPan(); sync(); };
+const sizeOf = b => b.size > 1048576 ? (b.size / 1048576).toFixed(1) + ' MB' : Math.round(b.size / 1024) + ' KB';
+
+$('rings').addEventListener('change', e => {
+  const from = st.ring, to = e.target.value; if (busy) return sync();
+  change(() => { st.ring = to; });
+  if (!calm.matches) { wipeFrom = from; wipe = 0; }
+  try { history.replaceState(null, '', to === 'wick' ? '/' : '/' + to + '/'); } catch (_) { /* opened from a file */ }
+  if (pic && pic.sample) loadSample(true);
+});
+$('shapes').addEventListener('change', e => change(() => { st.shape = e.target.value; }));
+$('backs').addEventListener('change', e => change(() => { st.back = e.target.value; }));
+$('kinds').addEventListener('change', e => { if (!busy) st.kind = e.target.value; sync(); });
+$('thick').addEventListener('input', e => change(() => { st.thick = +e.target.value; }));
+$('turn').addEventListener('input', e => change(() => { st.turn = +e.target.value; }));
+$('zoom').addEventListener('input', e => { if (busy) return sync(); video = null; zoomTo(+e.target.value); });
+$('reset').addEventListener('click', () => change(() => Object.assign(st, { thick: 11, turn: 0, zoom: 100, x: 0, y: 0, back: 'match' })));
+function setPlay(on) {
+  playing = on; $('play').setAttribute('aria-pressed', String(!on));
+  const t = on ? 'Freeze the ring' : 'Set the ring moving'; $('playText').textContent = t; $('play').title = t; redraw();
+}
+$('play').addEventListener('click', () => setPlay(!playing));
+
+/* ---------- hands on: drag the picture to move it, drag the ring to turn it ---------- */
+const ptr = new Map(); let grab = null;
+const at = e => { const r = view.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width - .5, y: (e.clientY - r.top) / r.height - .5 }; };
+const onRim = p => {
+  const a = Math.abs(p.x), b = Math.abs(p.y), edge = st.shape === 'square' ? .5 - Math.max(a, b) : st.shape === 'hexagon' ? .4330127 - Math.max(a * .8660254 + b * .5, b) : .5 - Math.hypot(a, b);
+  return edge > -.02 && edge < Math.max(st.thick / 100, .06);
+};
+view.addEventListener('pointerdown', e => {
+  if (!pic || busy || e.button > 0) return;
+  try { view.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+  const p = at(e); ptr.set(e.pointerId, p); view.classList.add('held');
+  if (ptr.size === 1) grab = onRim(p) ? { turn: true, a: Math.atan2(p.y, p.x) } : { turn: false };
+  else grab = { pinch: true };
+});
+view.addEventListener('pointermove', e => {
+  const p = at(e);
+  if (!ptr.has(e.pointerId)) { view.classList.toggle('rim', !!pic && onRim(p)); return; }
+  const was = ptr.get(e.pointerId); video = null;
+  if (ptr.size === 2) {
+    const o = [...ptr].find(([k]) => k !== e.pointerId)[1];
+    const d0 = Math.hypot(was.x - o.x, was.y - o.y), d1 = Math.hypot(p.x - o.x, p.y - o.y);
+    st.x += (p.x - was.x) / 2; st.y += (p.y - was.y) / 2; ptr.set(e.pointerId, p);
+    if (d0 > .01) zoomTo(st.zoom * d1 / d0, (p.x + o.x) / 2, (p.y + o.y) / 2);
+    return;
+  }
+  ptr.set(e.pointerId, p);
+  if (grab && grab.turn) { const a = Math.atan2(p.y, p.x); let d = (a - grab.a) * 180 / Math.PI; if (d > 180) d -= 360; if (d < -180) d += 360; grab.a = a; st.turn = ((st.turn + d) % 360 + 360) % 360; }
+  else if (grab && !grab.pinch) { st.x += p.x - was.x; st.y += p.y - was.y; clampPan(); }
+  sync();
+});
+const letGo = e => { ptr.delete(e.pointerId); if (!ptr.size) { grab = null; view.classList.remove('held'); } else grab = { turn: false }; };
+view.addEventListener('pointerup', letGo); view.addEventListener('pointercancel', letGo);
+view.addEventListener('wheel', e => {
+  if (!pic || busy) return; e.preventDefault(); video = null; const p = at(e);
+  zoomTo(st.zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .0022), p.x, p.y);
+}, { passive: false });
+view.addEventListener('keydown', e => {
+  if (!pic || busy || e.ctrlKey || e.metaKey || e.altKey) return;
+  const n = e.shiftKey ? .05 : .01, m = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[e.key];
+  if (m) { e.preventDefault(); change(() => { st.x += m[0]; st.y += m[1]; }); }
+  else if (e.key === '+' || e.key === '=' || e.key === '-') { e.preventDefault(); video = null; zoomTo(st.zoom * (e.key === '-' ? 1 / 1.05 : 1.05)); }
+});
+
+/* ---------- getting a picture in ---------- */
+let loadNo = 0;
+const fail = m => { $('err').textContent = m; };
+async function decode(blob) {
+  const url = URL.createObjectURL(blob);
+  try { const im = new Image(); im.src = url; await im.decode(); if (!im.naturalWidth || !im.naturalHeight) throw new Error('no size'); return im; }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+}
+async function load(file, sample) {
+  if (!file || busy) return; const no = ++loadNo; fail('');
+  const heic = /hei[cf]/i.test((file.type || '') + (file.name || ''));
+  if (file.type && !file.type.startsWith('image/')) return fail("That file isn't a picture. Try a PNG, JPG or WebP.");
+  if (file.size > 80 * 1048576) return fail('That picture is over 80 MB. Try a smaller copy.');
+  let im;
+  try { im = await decode(file); } catch (_) {
+    if (no === loadNo) fail(heic ? "This browser can't open iPhone HEIC photos. Save it as a JPG first, or take a screenshot of it." : "That picture won't open. Try a PNG, JPG or WebP.");
+    return;
+  }
+  if (no !== loadNo) return;                    // a newer picture was chosen while this one opened
+  const W = im.naturalWidth, H = im.naturalHeight;
+  if (Math.max(W, H) / Math.min(W, H) > 12) return fail('That picture is too long and thin for a ring. Crop it first.');
+  /* keep a working copy no bigger than a full-zoom save can use, so big phone photos stay smooth */
+  const k = Math.min(1, 2048 / Math.min(W, H), 4096 / Math.max(W, H)), cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round(H * k));
+  const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, cv.width, cv.height);
+  const n = 48, s = document.createElement('canvas'); s.width = s.height = n; const sg = s.getContext('2d', { willReadFrequently: true }); sg.drawImage(cv, 0, 0, n, n);
+  const d = sg.getImageData(0, 0, n, n).data; let alpha = false; const e = [0, 0, 0, 0];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const p = (y * n + x) * 4; if (d[p + 3] < 250) alpha = true;
+    if ((!x || !y || x === n - 1 || y === n - 1) && d[p + 3] > 200) { e[0] += d[p]; e[1] += d[p + 1]; e[2] += d[p + 2]; e[3]++; }
+  }
+  const edge = e[3] > n ? `rgb(${e.slice(0, 3).map(v => Math.round(v / e[3])).join(',')})` : '#fff';
+  const swap = sample && pic && pic.sample;
+  pic = { cv, w: cv.width, h: cv.height, alpha, edge, sample: !!sample }; video = null;
+  if (!swap) { Object.assign(st, { zoom: 100, x: 0, y: 0, back: 'match' }); if (innerWidth <= 980) scrollTo({ top: 0 }); }
+  clampPan(); sync();
+}
+function loadSample(quiet) {
+  const im = new Image(), ring = st.ring; if (!quiet) fail('');
+  im.onload = () => { if (ring !== st.ring) return; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => { if (ring === st.ring && (!quiet || (pic && pic.sample))) load(b, true); }, 'image/webp', .95); };
+  im.onerror = () => fail("Our picture didn't load. Check your connection, or use your own.");
+  im.src = '/crew/' + ring + '.webp';
+}
+const choose = () => { if (!busy) $('file').click(); };
+$('pick').addEventListener('click', choose); $('swap').addEventListener('click', choose); $('sample').addEventListener('click', () => loadSample());
+$('file').addEventListener('change', e => { load(e.target.files[0]); e.target.value = ''; });
+let over = 0;
+const hasFile = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter', e => { if (hasFile(e)) { over++; app.classList.add('over'); } });
+addEventListener('dragleave', e => { if (hasFile(e) && --over <= 0) { over = 0; app.classList.remove('over'); } });
+addEventListener('dragover', e => { if (hasFile(e)) e.preventDefault(); });
+addEventListener('drop', e => { if (!hasFile(e)) return; e.preventDefault(); over = 0; app.classList.remove('over'); load(e.dataTransfer.files[0]); });
+addEventListener('paste', e => { const i = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.kind === 'file' && i.type.startsWith('image/')); if (i) { e.preventDefault(); load(i.getAsFile()); } });
+
+/* ---------- saving ---------- */
+const mp4 = window.MediaRecorder && HTMLCanvasElement.prototype.captureStream
+  ? ['video/mp4;codecs=avc1.42E01F', 'video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1'].find(t => MediaRecorder.isTypeSupported(t)) : '';
+$('mp4opt').hidden = !mp4;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function still(kind) {
+  const c = document.createElement('canvas'); c.width = c.height = SIZE; wipe = 1; wipeFrom = null;
+  compose(c.getContext('2d'), SIZE, kind === 'jpg');
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('no file')), kind === 'jpg' ? 'image/jpeg' : 'image/png', .93));
+}
+async function film() {
+  const c = document.createElement('canvas'); c.width = c.height = VIDEO; const g = c.getContext('2d'), start = phase; wipe = 1; wipeFrom = null;
+  compose(g, VIDEO, true);
+  const rec = new MediaRecorder(c.captureStream(30), { mimeType: mp4, videoBitsPerSecond: 6e6 }), bits = [];
+  rec.ondataavailable = e => { if (e.data.size) bits.push(e.data); };
+  const done = new Promise((ok, no) => { rec.onstop = ok; rec.onerror = no; });
+  let hid = false; const onHide = () => { if (document.hidden) hid = true; }; document.addEventListener('visibilitychange', onHide);
+  rec.start(); const t0 = performance.now();
+  await new Promise(ok => { const step = () => {
+    const t = Math.min(1, (performance.now() - t0) / LOOP); phase = (start + t) % 1; compose(g, VIDEO, true);
+    vx.drawImage(c, 0, 0, view.width, view.height); $('goBar').style.transform = `scaleX(${t})`;
+    if (t < 1 && !hid) requestAnimationFrame(step); else ok(); }; step(); if (document.hidden) { hid = true; ok(); } document.addEventListener('visibilitychange', () => hid && ok(), { once: true }); });
+  rec.stop(); await done; document.removeEventListener('visibilitychange', onHide); phase = start;
+  if (hid) throw new Error('hidden');
+  const b = new Blob(bits, { type: 'video/mp4' }); if (b.size < 5000) throw new Error('empty'); return b;
+}
+async function hand(blob, ext) {
+  const name = `${st.ring === 'warlord' ? 'wartime' : st.ring}-pfp.${ext}`, f = new File([blob], name, { type: blob.type });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; }
+  }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000);
+  return true;
+}
+$('go').addEventListener('click', async () => {
+  if (busy) return; if (!pic) return choose(); fail('');
+  const kind = st.kind; let msg = '';
+  try {
+    if (kind === 'mp4' && !video) {
+      busy = true; $('go').disabled = true; $('goText').textContent = 'Making your video'; $('note').textContent = 'Keep this page open for 6 seconds.';
+      video = await film();
+      if (matchMedia('(pointer: coarse)').matches) return;       // phones need a fresh tap to open the save sheet
+    }
+    busy = true; const b = kind === 'mp4' ? video : await still(kind);
+    if (await hand(b, kind)) msg = `Saved your ${kind === 'mp4' ? 'video' : kind.toUpperCase()}, ${sizeOf(b)}.`;
+  } catch (e) {
+    fail(e && e.message === 'hidden' ? 'The video stopped because you left the page. Try again and keep it open.' : "That didn't save. Try again, or pick another format.");
+  } finally { busy = false; $('go').disabled = false; $('goBar').style.transform = ''; sync(); if (msg) $('note').textContent = msg; }
+});
+
+/* ---------- start ---------- */
+function tray() {
+  for (const c of document.querySelectorAll('#rings canvas')) {
+    const px = Math.round(78 * Math.min(devicePixelRatio || 1, 2)); c.width = c.height = px; const g = c.getContext('2d'), k = c.dataset.ring;
+    const r = Ring.draw(px, { ring: k, shape: 'circle', thick: .17, turn: 0, phase: k === 'wick' ? 0 : .12 });
+    if (r) g.drawImage(r, 0, 0); else { const keep = { ...st }; Object.assign(st, { ring: k, shape: 'circle', thick: 17 }); const p = pic; pic = null; compose(g, px); pic = p; Object.assign(st, keep); }
+  }
+}
+Ring.canvas.addEventListener('back', () => { tray(); redraw(); });
+new IntersectionObserver(e => { stageSeen = e[0].isIntersecting; }).observe(view);
+/* the bands on the page spread from the middle of the ring */
+function centre() { const r = view.getBoundingClientRect(), y = r.top + (innerWidth > 980 ? 0 : scrollY); document.documentElement.style.setProperty('--cx', Math.round(r.left + r.width / 2) + 'px'); document.documentElement.style.setProperty('--cy', Math.round(y + r.height / 2) + 'px'); }
+new ResizeObserver(() => { centre(); redraw(); }).observe(view); addEventListener('resize', centre);
+calm.addEventListener('change', () => setPlay(!calm.matches));
+tray(); setPlay(!calm.matches); sync(); paint(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

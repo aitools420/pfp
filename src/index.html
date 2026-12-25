@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-ring="{{RING}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{JSHASH}}'; style-src '{{CSSHASH}}'; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="{{FIELD}}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{ROBOTS}}<link rel="canonical" href="{{URL}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OGALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:image" content="{{OG}}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/og/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/unbounded-var.woff2" crossorigin>
+<style>{{CSS}}</style>
+</head>
+<body>
+<!--
+THESIS: the page wears the ring you pick. One huge, living ring is the first thing you see, and its hole is where your picture goes. Refuses the dashed upload box beside a grey settings panel.
+OWN-WORLD: a flat poster field per community (mint, khaki, oxblood, deep blue, tangerine yellow, violet, plum, burgundy) in two close tones, banded in circles that spread from the ring. One dark or light ink per field. Fat round Unbounded letters.
+STORY: see a ring, put your face in it, turn it, check it small, save it.
+FIRST VIEWPORT: ring fills the left two thirds, the button sits in its hole; headline, eight real rings, three sliders and one big button on the right. On a phone the ring stays pinned while the controls scroll.
+FORM: concentric target poster.
+-->
+<header class="top">
+  <a class="mark" href="/">PFP</a>
+  <nav aria-label="WICK">
+    <a href="https://wick.pics">wick.pics</a>
+    <a class="buy" href="https://swap.wick.pics" target="_blank" rel="noopener">Buy $WICK</a>
+  </nav>
+</header>
+
+<main class="app" id="app">
+  <section class="stage" id="stage" aria-label="Your picture">
+    <div class="disc" id="disc">
+      <canvas id="view" width="800" height="800"></canvas>
+      <div class="hole" id="hole">
+        <button type="button" class="pick" id="pick">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span>Choose a picture</span>
+        </button>
+        <p class="holehint">or drop one, or paste it</p>
+        <button type="button" class="link" id="sample">Try it with one of ours</button>
+      </div>
+      <button type="button" class="play" id="play" aria-pressed="false" title="Freeze the ring">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        <span class="vh" id="playText">Freeze the ring</span>
+      </button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="apps" id="apps" hidden>
+      <div class="app-row light">
+        <canvas data-px="72" aria-hidden="true"></canvas>
+        <div class="msg"><canvas data-px="40" aria-hidden="true"></canvas><p><b>You</b><span>gm</span></p></div>
+        <div class="msg small"><canvas data-px="24" aria-hidden="true"></canvas><p><b>You</b> <span>gm</span></p></div>
+      </div>
+      <div class="app-row dark">
+        <canvas data-px="72" aria-hidden="true"></canvas>
+        <div class="msg"><canvas data-px="40" aria-hidden="true"></canvas><p><b>You</b><span>gm</span></p></div>
+        <div class="msg small"><canvas data-px="24" aria-hidden="true"></canvas><p><b>You</b> <span>gm</span></p></div>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="side" aria-label="Ring controls">
+    <div class="intro">
+      <h1>Put a ring on it.</h1>
+      <p>Add your community's ring to your profile picture. It never leaves your device: this page is blocked from sending anything out.</p>
+    </div>
+
+    <fieldset class="rings" id="rings">
+      <legend class="vh">Ring</legend>
+      <div class="ringgrid">
+{{RINGS}}
+      </div>
+    </fieldset>
+
+    <fieldset class="seg" id="shapes">
+      <legend>Shape</legend>
+      <div class="segin">
+        <label><input type="radio" name="shape" value="circle" checked><span>Circle</span></label>
+        <label><input type="radio" name="shape" value="hexagon"><span>Hexagon</span></label>
+        <label><input type="radio" name="shape" value="square"><span>Square</span></label>
+      </div>
+    </fieldset>
+
+    <div class="sliders">
+      <label for="thick">Thickness</label><input type="range" id="thick" min="4" max="20" step="0.5" value="11"><output for="thick" id="thickOut">11%</output>
+      <label for="turn">Turn</label><input type="range" id="turn" min="0" max="360" step="1" value="0"><output for="turn" id="turnOut">0°</output>
+      <label for="zoom">Zoom</label><input type="range" id="zoom" min="50" max="400" step="1" value="100" disabled><output for="zoom" id="zoomOut">100%</output>
+    </div>
+
+    <fieldset class="seg" id="backs" hidden>
+      <legend>Behind the picture</legend>
+      <div class="segin">
+        <label><input type="radio" name="back" value="match" checked><span>Match it</span></label>
+        <label><input type="radio" name="back" value="ring"><span>Ring colour</span></label>
+        <label><input type="radio" name="back" value="white"><span>White</span></label>
+        <label><input type="radio" name="back" value="black"><span>Black</span></label>
+      </div>
+    </fieldset>
+
+    <div class="save" id="save">
+      <fieldset class="seg" id="kinds" hidden>
+        <legend>Save as</legend>
+        <div class="segin">
+          <label><input type="radio" name="kind" value="png" checked><span>PNG</span></label>
+          <label><input type="radio" name="kind" value="jpg"><span>JPG</span></label>
+          <label id="mp4opt" hidden><input type="radio" name="kind" value="mp4"><span>Video</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="go" id="go"><i id="goBar"></i><span id="goText">Choose a picture</span></button>
+      <p class="note" id="note" aria-live="polite">Free. Saves at 1024 × 1024.</p>
+      <p class="again" id="again" hidden><button type="button" class="link" id="swap">Change picture</button><button type="button" class="link" id="reset">Reset sliders</button></p>
+    </div>
+  </section>
+</main>
+<input type="file" id="file" accept="image/*,.heic,.heif" hidden>
+<footer class="legal" id="wk-legal">Information only, not financial advice. Anything here can be wrong — verify on-chain before acting. Use at your own risk.</footer>
+<script>{{JS}}</script>
+</body>
+</html>
