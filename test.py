@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the ring maker. Usage: test.py [base url] [path to a real Chrome]  (run with a Python that has Playwright)
+Cloudflare adds its visitor counter to the live page and the page's own policy blocks it, on purpose: that one message is ignored.
 Every check drives the built page the way a person does. Needs a server for the local build:
   python3 -m http.server 18458 --bind 127.0.0.1
 """
@@ -38,7 +39,7 @@ with sync_playwright() as p:
     def new(w=1280, h=860, mob=False, path="/", init=None, b=None, **k):
         c = (b or br).new_context(viewport={"width": w, "height": h}, has_touch=mob, is_mobile=mob, accept_downloads=True, **k); g = c.new_page()
         if init: g.add_init_script(init)
-        g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: m.type == "error" and errs.append(m.text)); g.goto(U + path); g.wait_for_timeout(500); return g
+        g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: m.type == "error" and "static.cloudflareinsights.com/beacon" not in m.text and errs.append(m.text)); g.goto(U + path); g.wait_for_timeout(500); return g
     def put(g, f): g.set_input_files("#file", f); g.wait_for_timeout(450)
     def save(g):
         with g.expect_download(timeout=20000) as d: g.click("#go")
