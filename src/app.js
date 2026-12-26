@@ -342,7 +342,7 @@ $('go').addEventListener('click', async () => {
 function tray() {
   for (const c of document.querySelectorAll('#rings canvas')) {
     const px = Math.round(78 * Math.min(devicePixelRatio || 1, 2)); c.width = c.height = px; const g = c.getContext('2d'), k = c.dataset.ring;
-    const r = Ring.draw(px, { ring: k, shape: 'circle', thick: .17, turn: 0, phase: k === 'wick' ? 0 : .12 });
+    const r = Ring.draw(px, { ring: k, shape: 'circle', thick: .17, turn: 0, phase: .12 });
     if (r) g.drawImage(r, 0, 0); else { const keep = { ...st }; Object.assign(st, { ring: k, shape: 'circle', thick: 17 }); const p = pic; pic = null; compose(g, px); pic = p; Object.assign(st, keep); }
   }
 }

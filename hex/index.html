@@ -2,7 +2,7 @@
 <html lang="en" data-ring="hex">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c0Y68paLX+43TCWYa30XcOOgQzqfN13wuSCmMA21T3c='; style-src 'sha256-LPYqBoMPIsdKDjtkdKrMbnr1dfPCtJH/HOhqfeGVWKE='; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vnafXeW4EBCvnpunkUo3w1MU3uX0Zyvw9+3dYFNeuL8='; style-src 'sha256-LPYqBoMPIsdKDjtkdKrMbnr1dfPCtJH/HOhqfeGVWKE='; img-src 'self' blob: data:; media-src blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>HEX PFP ring: put a ring on it</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Put the HEX ring on your profile picture. Saves at 1024 × 1024. Free, and your picture never leaves your device.">
@@ -333,15 +333,7 @@ vec4 wick(vec2 p,float s,float v,vec2 n,vec2 m,float w){
   vec3 col=mix(vec3(.004,.20,.085),vec3(.03,.62,.22),smoothstep(.05,.95,f)); col=mix(col,vec3(.24,.90,.42),smoothstep(.55,1.,f)*.34+smoothstep(.75,1.,f2)*.10);
   col*=.34+.92*lam; col+=vec3(.05,.30,.12)*pow(1.-abs(nn.z),2.)*smoothstep(.15,-.75,l);
   col+=vec3(.86,1.,.90)*(smoothstep(.955,.995,dot(nn,normalize(light()+vec3(0,0,1))))*.52+spec(nn,16.)*.20);
-  float at=fract(.86+uPh), ds=(fract(at-s+.5)-.5)*per, dx=(v-.5)*w, r2=ds*ds+dx*dx, rr=sqrt(r2);
-  float burn=smoothstep(0.,.03,ds)*exp(-ds*1.9); col=mix(col,col*.55+vec3(.42,1.,.22)*(.50+.35*f),burn*.72);
-  float core=exp(-r2/(w*w*.045)), halo=exp(-rr/(w*.55)); 
-  vec3 hot=vec3(.55,1.,.30)*halo*1.5+vec3(1.,1.,.82)*core*2.2;
-  float sp=0.; for(int i=0;i<9;i++){ float fi=float(i),b=h1(fi+1.)*TAU,ph=fract(uPh*3.+h1(fi+20.)),e=w*(.35+1.5*h1(fi+40.))*ph;
-    vec2 o=vec2(ds+cos(b)*e,dx+sin(b)*e); sp+=(1.-ph)*exp(-dot(o,o)/(w*w*.0030)); }
-  hot+=vec3(.9,1.,.55)*sp*1.6;
-  if(v>=0.) return vec4(col+hot,1.);
-  float al=clamp(max(max(hot.r,hot.g),hot.b),0.,1.); return vec4(hot/max(al,.001),al);
+  return v>=0.?vec4(col,1.):vec4(0.);
 }
 vec4 camo(vec2 p,float s,float v,vec2 n,vec2 m,float w){
   if(v<0.) return vec4(0);
@@ -991,7 +983,7 @@ $('go').addEventListener('click', async () => {
 function tray() {
   for (const c of document.querySelectorAll('#rings canvas')) {
     const px = Math.round(78 * Math.min(devicePixelRatio || 1, 2)); c.width = c.height = px; const g = c.getContext('2d'), k = c.dataset.ring;
-    const r = Ring.draw(px, { ring: k, shape: 'circle', thick: .17, turn: 0, phase: k === 'wick' ? 0 : .12 });
+    const r = Ring.draw(px, { ring: k, shape: 'circle', thick: .17, turn: 0, phase: .12 });
     if (r) g.drawImage(r, 0, 0); else { const keep = { ...st }; Object.assign(st, { ring: k, shape: 'circle', thick: 17 }); const p = pic; pic = null; compose(g, px); pic = p; Object.assign(st, keep); }
   }
 }
